@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>🎄 Christmas Wish Lists</title>
+  <style>
+    :root {
+      --bg-top: #0f172a;
+      --bg-bot: #1e293b;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-red: #dc2626;
+      --accent-green: #059669;
+      --accent-sky: #0284c7;
+      --accent-gold: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, #0b192c 0%, #153147 45%, #1b4332 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      padding: 24px 16px 64px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .hero {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 28px 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 4vw, 2.75rem);
+      letter-spacing: -0.02em;
+    }
+    .hero-sub {
+      margin: 0 auto 18px;
+      max-width: 680px;
+      color: #e2e8f0;
+      font-size: 1rem;
+      line-height: 1.55;
+    }
+    .travel-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(16,185,129,0.22));
+      border: 1px solid rgba(56,189,248,0.45);
+      color: #e0f2fe;
+      padding: 12px 18px;
+      border-radius: 18px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      max-width: 720px;
+      text-align: left;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+      background: rgba(15, 23, 42, 0.45);
+      padding: 12px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tab-btn {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: #f8fafc;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.18); }
+    .tab-btn.active {
+      background: #f59e0b;
+      color: #0f172a;
+      border-color: #fbbf24;
+    }
+    .pill-count {
+      background: rgba(0,0,0,0.2);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .travel-toggle {
+      appearance: none;
+      border: 1px solid rgba(56,189,248,0.45);
+      background: rgba(14,165,233,0.16);
+      color: #e0f2fe;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .travel-toggle.active {
+      background: #0284c7;
+      color: #ffffff;
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.25);
+    }
+    .kid-section {
+      margin-bottom: 36px;
+    }
+    .kid-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+    .kid-header h2 {
+      margin: 0;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kid-avatar { font-size: 1.7rem; }
+    .kid-count {
+      background: rgba(255,255,255,0.12);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fde68a;
+    }
+    .size-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: -6px 0 16px;
+    }
+    .size-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      font-size: 0.84rem;
+      color: #f8fafc;
+    }
+    .size-pill strong {
+      color: #fde68a;
+    }
+    .wish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .wish-card {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .wish-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+    }
+    .wish-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #f1f5f9;
+      overflow: hidden;
+    }
+    .wish-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #f8fafc;
+      display: block;
+    }
+    .badge {
+      position: absolute;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .badge-top {
+      top: 10px;
+      left: 10px;
+      background: #fef08a;
+      color: #854d0e;
+    }
+    .badge-travel {
+      bottom: 10px;
+      right: 10px;
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .badge-home {
+      bottom: 10px;
+      right: 10px;
+      background: #475569;
+      color: #ffffff;
+    }
+    .wish-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+    .wish-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .wish-title {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: #0f172a;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+      word-break: break-word;
+      flex: 1;
+    }
+    .wish-title.expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+    }
+    .copy-btn {
+      appearance: none;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .copy-btn:hover {
+      background: #e2e8f0;
+    }
+    .wish-note {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #475569;
+      font-style: italic;
+    }
+    .wish-footer {
+      margin-top: auto;
+      padding-top: 8px;
+    }
+    .shop-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .shop-link:hover {
+      background: #e2e8f0;
+    }
+    .empty-card {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.08);
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <h1>🎄 Christmas Wish Lists 🎁</h1>
+      <p class="hero-sub">Gift inspiration picked by the kids! Feel free to browse for ideas—no pressure at all.</p>
+      <div class="travel-banner">
+        <span>We&#39;re traveling for Christmas this year, so travel-friendly gifts that fit easily in a suitcase are extra appreciated! ✈️🧳</span>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs">
+        <button class="tab-btn active" data-kid="all" onclick="selectKid('all')">🎄 Everyone <span class="pill-count">13</span></button>
+        <button class="tab-btn" data-kid="player_diego" onclick="selectKid('player_diego')">⭐ Diego <span class="pill-count">3</span></button>
+      <button class="tab-btn" data-kid="player_olivia" onclick="selectKid('player_olivia')">🧝‍♀️ Olivia <span class="pill-count">3</span></button>
+      <button class="tab-btn" data-kid="player_test" onclick="selectKid('player_test')">🧪 Test <span class="pill-count">7</span></button>
+      </div>
+      <button id="travelToggle" class="travel-toggle" onclick="toggleTravelOnly()">
+        ✈️ Travel-Friendly Only (12)
+      </button>
+    </div>
+
+    <section class="kid-section" data-kid-section="player_diego">
+      <div class="kid-header">
+        <h2><span class="kid-avatar">⭐</span> Diego's Wish List</h2>
+        <span class="kid-count">3 ideas</span>
+      </div>
+      <div class="wish-grid">
+        <article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/71-FlL0bALL._AC_SL1500_.jpg" alt="Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat" loading="lazy" />
+            <span class="badge badge-top">⭐ Top Wish</span>
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat" onclick="this.classList.toggle('expanded')">Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat</h3>
+              <button type="button" class="copy-btn" data-copy="Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Ninja-Milkshake-Calories-Program-NC701/dp/B0DTJR3HTL/ref=sr_1_1?crid=K7R3S3VDTPXN&amp;dib=eyJ2IjoiMSJ9.Wj3FpdQhXIXjhf4b0RRTB4_aeFw5sCLe_HSHC__cPdTMhFWVGG7A5maRTyAFZ8w_6COwC19c0pJ-fFYc1wdNzWq2KTTpkWQ4US522PefjOz-RIGmDJzLSoI_a-VCaaXIR8HvSNGJrn49XEttgu8wZMwgI4mKAIC5oQmVT4GQIHVV4BwB8bpKWyVNHUHLewGSfzbGlYYUAHdDsSdLbRuMMPlJcIwR-EWTlHIJPxP6Vdk.46bnsnOWExOv8Ffsyjdpw3KgW3omxml7i9jEJrmzfDk&amp;dib_tag=se&amp;keywords=ninja%2Bswirl&amp;qid=1796590641&amp;sprefix=%2Caps%2C203&amp;sr=8-1&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="false">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/71yWhWhjgKL._AC_SL1500_.jpg" alt="Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream" loading="lazy" />
+            <span class="badge badge-top">⭐ Top Wish</span>
+            <span class="badge badge-home">🏠 At-Home Size</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream" onclick="this.classList.toggle('expanded')">Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream</h3>
+              <button type="button" class="copy-btn" data-copy="Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Ninja-Milkshake-Calories-Program-NC701/dp/B0DSJW8SFG/ref=sr_1_1?dib=eyJ2IjoiMSJ9.4YI5PWKKc2UtMKO_vj8Anz1M0kXgHfenZnjiGZR5qrzHLqLsMDN9fEQC2gIQjTeEVWQktKdFpmJV6MgHNi9D_NKjp41jA6aeAqdU4AyQL1dmGz62wS_4lWtWpMlJGK5L4wSXahXCyQFXHbWakNEnF4vMZ2GlGMo58v8o0Ob8Ce5ITuaNM0Q6nH75iz-pSF9Avut1nNEyMxDFsLR-fw0Z-hElJpHJa96adihTNjYA3Ig.l-QQrBDCZA-6KVbL6-7rw4H3yg4sXmqJO2u5ZpPU9wI&amp;dib_tag=se&amp;keywords=ninja%2Bswirl&amp;qid=1796590057&amp;sr=8-1&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/61ynjJPhSAL._AC_SL1500_.jpg" alt="Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy," loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy," onclick="this.classList.toggle('expanded')">Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy,</h3>
+              <button type="button" class="copy-btn" data-copy="Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy," onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Creality-Filament-Printing-No-Tangling-Performance/dp/B0C4TNQZYY/ref=sr_1_11?crid=2185LABULS859&amp;dib=eyJ2IjoiMSJ9.WJgq1MKTu3cBfUfiz_6iIFFEIUrKybeYF6-nN3zhYaWzBUGGE_TvYws2fHgknWgrsfopmdgzU7vrwDgLicMIqRUccRPlUZ6iHrJ3_9oo5Nu9gdiCND3tMq6Cq5OwA2gFLrxCfNd85Jn8UUXywR10rJUQCxf7RT2xHB1TVaRTjH55EVokhWmeEzG68PeACKXeXqxf95m8VD7NI_1ZJFTPMhSRAvX2fdnILLjwQy_QGlY.Fgt8Cz5zPzXCwcpYk4BVgBHn2i9JyCw7KlCtIXLFvVI&amp;dib_tag=se&amp;keywords=filament&amp;qid=1796590489&amp;sprefix=Fil%2Caps%2C207&amp;sr=8-11&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<section class="kid-section" data-kid-section="player_olivia">
+      <div class="kid-header">
+        <h2><span class="kid-avatar">🧝‍♀️</span> Olivia's Wish List</h2>
+        <span class="kid-count">3 ideas</span>
+      </div>
+      <div class="wish-grid">
+        <article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/8109p+JC5ZL._AC_SL1500_.jpg" alt="VOOVA &amp; MOVAS Hooded Towel Wrap for Kids, 8+, 100% Cotton, Thick,Pink Daisy | 460gsm terry, jacquard weave, absorbent, quick dry, 67 x 37 in" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="VOOVA &amp; MOVAS Hooded Towel Wrap for Kids, 8+, 100% Cotton, Thick,Pink Daisy | 460gsm terry, jacquard weave, absorbent, quick dry, 67 x 37 in" onclick="this.classList.toggle('expanded')">VOOVA &amp; MOVAS Hooded Towel Wrap for Kids, 8+, 100% Cotton, Thick,Pink Daisy | 460gsm terry, jacquard weave, absorbent, quick dry, 67 x 37 in</h3>
+              <button type="button" class="copy-btn" data-copy="VOOVA &amp; MOVAS Hooded Towel Wrap for Kids, 8+, 100% Cotton, Thick,Pink Daisy | 460gsm terry, jacquard weave, absorbent, quick dry, 67 x 37 in" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/VOOVA-MOVAS-Absorbent-Versatile-Cover-Up/dp/B0GKFRW1VM/ref=sr_1_1_sspa?crid=27P3AYKTIK8XM&amp;dib=eyJ2IjoiMSJ9.Vu6Dhs8B6Rgx6kRs73R2LQ-TwynmSdEOkigZQ-OOFPCEXcEaNsDI4OY7elO32APkT2vyC39JI94Etf04JLa8_hQMoYS-qfvcHiONd4-i00fulPv2EG-T-gxepWZI7mLmqXRUh8N7nJdVeNgwkHvqCBL4DIrzB1WT6ox2CFF0gylVaMMksbrz6qW-SPJIIr4CJupQm_mJ4Fzj3KHjenu3euiyZlCi_UGbKYE_mgw0DggeYJhFVKpqp1jz5dGjObMNeo_5-BcOsJ3OT69tgKJY9XKVUJ17fRcaP41AwcDSdaQ.WuHKXYmJ37LptyA8cSsVoD6hauuuIJq0wOgCX4Pg2y8&amp;dib_tag=se&amp;keywords=teen%2Bwrap%2Bhooded%2Btowel&amp;qid=1796591653&amp;sprefix=teen%2Bwrap%2Bhooded%2Btowel%2Caps%2C211&amp;sr=8-1-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/71j9WAMssLL._AC_SL1500_.jpg" alt="HuiLeo Cute Tote Bag for Women Teens | Kawaii Corduroy Star Crossbody Shoulder Purse (Pink) : Clothing, Shoes &amp; Jewelry" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="HuiLeo Cute Tote Bag for Women Teens | Kawaii Corduroy Star Crossbody Shoulder Purse (Pink) : Clothing, Shoes &amp; Jewelry" onclick="this.classList.toggle('expanded')">HuiLeo Cute Tote Bag for Women Teens | Kawaii Corduroy Star Crossbody Shoulder Purse (Pink) : Clothing, Shoes &amp; Jewelry</h3>
+              <button type="button" class="copy-btn" data-copy="HuiLeo Cute Tote Bag for Women Teens | Kawaii Corduroy Star Crossbody Shoulder Purse (Pink) : Clothing, Shoes &amp; Jewelry" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/HuiLeo-Kawaii-Corduroy-Crossbody-Shoulder/dp/B0FQTYGPLM/ref=sr_1_10?crid=KH0P2FGK8VBB&amp;dib=eyJ2IjoiMSJ9.-XVQ263RI1lcAO7spjYUCfeySdmMHGC_9E3eoRoVLWJFAoPDas-b8IvYW1jhMSe2BjfFqlnkkpn6SYducSNyMS3Pa6GnZVOeAgwBYfoXqIjvo8J_ErY9KeclcpT92oUvxiwK5RM1IHw9rUOcOsuOr0pbNfXnq5bQamNTG3pBo4fYE7td2iojPcSzBpJUp1BzME2qa7uvcbhCh8S6T8Esezba8aQogEvP96umPcyKJx6ePSbdqc61VXvs-ZGLRzxeoVgjMPi83qVfyD2FKaD-_f3WGD9kn8DRcVnEpZVatjY.8mS35n2WOOjW2zfBVBnaUj5Gk-JPSEa5bPY5xeC26iA&amp;dib_tag=se&amp;keywords=girls+purse&amp;qid=1796591459&amp;sprefix=girls+purs%2Caps%2C206&amp;sr=8-10" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/51Z5r5fc-yL._AC_SL1299_.jpg" alt="2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink" onclick="this.classList.toggle('expanded')">2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink</h3>
+              <button type="button" class="copy-btn" data-copy="2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Squishy-Balls%EF%BC%8CStress-Sensory-Anxiety-Focus%EF%BC%88Yellow/dp/B0GXKMNTNB/ref=sr_1_5_sspa?crid=16MAF0K3YSK0V&amp;dib=eyJ2IjoiMSJ9.J-CH_wji16-0JfMjNP9gfTBsD5Kt5lreS7MDgKRwuS0DjmX8ab_WEn_iavaCuDEBG2LbboF_0295fX9rIg8fn-Z3dbtlbhXsW9ztPI9WtperiKcG3evCiDC6IAWk8dRvGInDUQZy8nUAbXhMw5WV_Dtkrx7S08PS5RLXwqdtrlM4gYNFDTqgO0PiAe58xMYrims2vUwfkrZI3IZg4G0vGt5Las7GJIvcsz7HDLvil7N7SYpq8wlRT_p0YLPdoIERbOaHiu1E1EcvCTPS8CrsxrwhZ-SGQ_L9tSzLeHvUFR4.uJH43KJQ-1i1j0L08yB1M9W45jXMV5NgRhLFb0o0MHI&amp;dib_tag=se&amp;keywords=butter+squishy&amp;qid=1796590162&amp;sprefix=butter+squish%2Caps%2C222&amp;sr=8-5-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+<section class="kid-section" data-kid-section="player_test">
+      <div class="kid-header">
+        <h2><span class="kid-avatar">🧪</span> Test's Wish List</h2>
+        <span class="kid-count">7 ideas</span>
+      </div>
+      <div class="wish-grid">
+        <article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/719Penf8IcL._AC_SL1500_.jpg" alt="Schbbbta Cotton Pajamas for Kids, Two Piece Stretch PJs Sleepwear Set Cozy Button-up Lounge Set for Girls, Blue Leopard, 9-10 Years = Tag 15" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Schbbbta Cotton Pajamas for Kids, Two Piece Stretch PJs Sleepwear Set Cozy Button-up Lounge Set for Girls, Blue Leopard, 9-10 Years = Tag 15" onclick="this.classList.toggle('expanded')">Schbbbta Cotton Pajamas for Kids, Two Piece Stretch PJs Sleepwear Set Cozy Button-up Lounge Set for Girls, Blue Leopard, 9-10 Years = Tag 15</h3>
+              <button type="button" class="copy-btn" data-copy="Schbbbta Cotton Pajamas for Kids, Two Piece Stretch PJs Sleepwear Set Cozy Button-up Lounge Set for Girls, Blue Leopard, 9-10 Years = Tag 15" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Schbbbta-Pajamas-Stretch-Sleepwear-Button-up/dp/B0H1VJ34RT/ref=sr_1_4_sspa?crid=28LPWLSMSH7IR&amp;dib=eyJ2IjoiMSJ9.Jg-BRg4wkEHcLUOdEOqCAxmGSdjvrfeIugor8CqGRYD1dj7w1-JyG_XiHxGi7g4d1pw2ms6x5SSIElBo0Pg2Jlz8Mo4lPEpI0r1UB1RSSnb4HB8qw4Roo51_LAJZa0zZkpxDH6pV2RCrQOJPz8qgmLDxwusEL4WvDvBVPkGwRk3iTA_FQh15EbEitq4PEalRb8XWQDeYgmyD34hvyUclhgYAocubaOiUe2ZdYX-C13gYcWdUcULNSw1RR96VSqu0dLAh6XtEEApQA2_HJZ8rMQ67irMifMWX0k0KF3oC620.DAhc2SZJfxR-ghrtdj-ocFNadvojeOFyiEzXbMB46BY&amp;dib_tag=se&amp;keywords=girls%2Bflannel%2Bpajama%2Bset&amp;qid=1796591879&amp;sprefix=girls%2Bflannel%2Bpajama%2Bset%2Caps%2C207&amp;sr=8-4-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/817Ch4t3YAL._AC_SL1500_.jpg" alt="EQFE 4Pairs Hypoallergenic Earrings for Women14K Gold Flat Back Earrings 20G Screw Back Cartilage Earring for Sensitive Skin CZ Heart Butter" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="EQFE 4Pairs Hypoallergenic Earrings for Women14K Gold Flat Back Earrings 20G Screw Back Cartilage Earring for Sensitive Skin CZ Heart Butter" onclick="this.classList.toggle('expanded')">EQFE 4Pairs Hypoallergenic Earrings for Women14K Gold Flat Back Earrings 20G Screw Back Cartilage Earring for Sensitive Skin CZ Heart Butter</h3>
+              <button type="button" class="copy-btn" data-copy="EQFE 4Pairs Hypoallergenic Earrings for Women14K Gold Flat Back Earrings 20G Screw Back Cartilage Earring for Sensitive Skin CZ Heart Butter" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/EQFE-Hypoallergenic-Cartilage-Sensitive-Butterfly/dp/B0F4QT2J5N/ref=sr_1_30?crid=3Q6T5JKKN4KHA&amp;dib=eyJ2IjoiMSJ9.3fsJVNTAbSbeHWKOMqy2n2Sk700Io-o0y0nkNNTtGkjTLXGkFyJOj5F3ugLE-tiygDdsaXkkLp3i54IOMjCVkO6-Ek0JW0ZYojSE7B-JakPBh985vqnrz61ETFWdQ4LfctMLi7q-DS6xU8AL0RFv8OeFHvMgCIaEDhq9LDiZgQv-aNtTphJYpXQqeuMjs2sWPYWAjaQAR-8XeGacm8q0nrF3qW4X2NLSkyxy6JayereZ1PRdY04gg7HFawhqBLlx4AeSxA90QJ6sIBgAUts1kaS0OvixDg8ryLUqaCOgklU.8yVB8X-7wx-rPi1tCuaQxZfOIkWk7I2i-GexYq7taB0&amp;dib_tag=se&amp;keywords=girls%2Bearrings%2Bhandmade&amp;qid=1796591791&amp;sprefix=girls%2Bearrings%2Bhandmad%2Caps%2C231&amp;sr=8-30&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/81LcxMtqGIL._AC_SL1500_.jpg" alt="Prank Kit for Kids, 20 Ultimate Practical Joke &amp; Gag Toys,Funny Prank Stuff | Prank Kit with Sound Effects Machine, Ultimate Practical Jokes" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Prank Kit for Kids, 20 Ultimate Practical Joke &amp; Gag Toys,Funny Prank Stuff | Prank Kit with Sound Effects Machine, Ultimate Practical Jokes" onclick="this.classList.toggle('expanded')">Prank Kit for Kids, 20 Ultimate Practical Joke &amp; Gag Toys,Funny Prank Stuff | Prank Kit with Sound Effects Machine, Ultimate Practical Jokes</h3>
+              <button type="button" class="copy-btn" data-copy="Prank Kit for Kids, 20 Ultimate Practical Joke &amp; Gag Toys,Funny Prank Stuff | Prank Kit with Sound Effects Machine, Ultimate Practical Jokes" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Prank-Ultimate-Practical-Funny-Stuff/dp/B0GV29Z3P7/ref=sr_1_46?crid=P65A67XCFUE8&amp;dib=eyJ2IjoiMSJ9.-JMJPX6m-uPxGd70sxOar3YWVhKIBN14hdd23pXIOw_6afcyoHABcp8Oz6am3gQosjTOLNPzRdUiE8Nb7JMabWd6OS08042HIDp_2TAD9nbtcT8j4C-8EyKf8JRZ1C4fEYF5jW6ivgIuvKlghd19MwQCCakETZu24uNoDIn0CQIwuhj9nu4Ov1p_lRqbl1NDKzDUE68a0ryMJJY0F6Kb5uenH8lTWToxusEDu3fRaFxiX5kbZuliNVntC5lBcURHUMlEuY44NDfNpfPBBI10fhDZyTRh6b7ZESNfwv_GSvw.S_d7e9ddV-znaW4mXsjrSfLE0kuKlOsQdVNANerFuYM&amp;dib_tag=se&amp;keywords=fun+toys+for+kids+10-12&amp;qid=1796591070&amp;sprefix=%2Caps%2C205&amp;sr=8-46" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/51K3xfOgEpL._AC_SL1000_.jpg" alt="Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift" onclick="this.classList.toggle('expanded')">Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift</h3>
+              <button type="button" class="copy-btn" data-copy="Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/sspa/click?ie=UTF8&amp;spc=MTozMTM0MDYyMjU4NjcxMDc1OjE3OTY1OTEwNzE6c3BfbXRmOjMwMDYzNTY1MDY1ODcwMjo6MDo6&amp;url=%2FTalkie-Toys-Products-Poop-Button%2Fdp%2FB0DB86Q6NP%2Fref%3Dsr_1_21_sspa%3Fcrid%3DP65A67XCFUE8%26dib%3DeyJ2IjoiMSJ9.-JMJPX6m-uPxGd70sxOar3YWVhKIBN14hdd23pXIOw_6afcyoHABcp8Oz6am3gQosjTOLNPzRdUiE8Nb7JMabWd6OS08042HIDp_2TAD9nbtcT8j4C-8EyKf8JRZ1C4fEYF5jW6ivgIuvKlghd19MwQCCakETZu24uNoDIn0CQIwuhj9nu4Ov1p_lRqbl1NDKzDUE68a0ryMJJY0F6Kb5uenH8lTWToxusEDu3fRaFxiX5kbZuliNVntC5lBcURHUMlEuY44NDfNpfPBBI10fhDZyTRh6b7ZESNfwv_GSvw.S_d7e9ddV-znaW4mXsjrSfLE0kuKlOsQdVNANerFuYM%26dib_tag%3Dse%26keywords%3Dfun%2Btoys%2Bfor%2Bkids%2B10-12%26qid%3D1796591070%26sprefix%3D%252Caps%252C205%26sr%3D8-21-spons%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9tdGY%26psc%3D1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/81x1uMfe0-L._AC_SL1500_.jpg" alt="DR DINGUS Farting Pickle | 100 Farts | Novelty Funny Gag Gift Prank Toy | 100 Hilarious Farts | For Pocket-Sized Pranks, Party or Office Lau" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="DR DINGUS Farting Pickle | 100 Farts | Novelty Funny Gag Gift Prank Toy | 100 Hilarious Farts | For Pocket-Sized Pranks, Party or Office Lau" onclick="this.classList.toggle('expanded')">DR DINGUS Farting Pickle | 100 Farts | Novelty Funny Gag Gift Prank Toy | 100 Hilarious Farts | For Pocket-Sized Pranks, Party or Office Lau</h3>
+              <button type="button" class="copy-btn" data-copy="DR DINGUS Farting Pickle | 100 Farts | Novelty Funny Gag Gift Prank Toy | 100 Hilarious Farts | For Pocket-Sized Pranks, Party or Office Lau" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/DR-DINGUS-Farting-Pickle-Toy/dp/B0DXDNY7K1/ref=sr_1_19?crid=P65A67XCFUE8&amp;dib=eyJ2IjoiMSJ9.-JMJPX6m-uPxGd70sxOar3YWVhKIBN14hdd23pXIOw_6afcyoHABcp8Oz6am3gQosjTOLNPzRdUiE8Nb7JMabWd6OS08042HIDp_2TAD9nbtcT8j4C-8EyKf8JRZ1C4fEYF5jW6ivgIuvKlghd19MwQCCakETZu24uNoDIn0CQIwuhj9nu4Ov1p_lRqbl1NDKzDUE68a0ryMJJY0F6Kb5uenH8lTWToxusEDu3fRaFxiX5kbZuliNVntC5lBcURHUMlEuY44NDfNpfPBBI10fhDZyTRh6b7ZESNfwv_GSvw.S_d7e9ddV-znaW4mXsjrSfLE0kuKlOsQdVNANerFuYM&amp;dib_tag=se&amp;keywords=fun+toys+for+kids+10-12&amp;qid=1796591070&amp;sprefix=%2Caps%2C205&amp;sr=8-19" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/71YA1x1cyEL._AC_SL1500_.jpg" alt="Handmade Hamster Squishy Toy Tabba Squishy" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Handmade Hamster Squishy Toy Tabba Squishy" onclick="this.classList.toggle('expanded')">Handmade Hamster Squishy Toy Tabba Squishy</h3>
+              <button type="button" class="copy-btn" data-copy="Handmade Hamster Squishy Toy Tabba Squishy" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/Handmade-Squishy-Hamster-Realistic-Silicone/dp/B0DTJWSVWG/ref=sr_1_7?crid=16XCYLBV1ACA5&amp;dib=eyJ2IjoiMSJ9.BGAfRnK6JGQ52nz7ALaED2AZqBdUdBgOnDv3Y6FdXWzR_iZHwVrxPtWb68OWTKN7tZIzlDmGAD2ZBxHdhfei_8sXocOQHaCp-W0GH1T8v6L4K9vGHZ99YPxgNv-d91IzAEVTXsAf8xsMkueJVrWaKwwMMqR4_g3U_Xneshs2gj2pXdqNmLjWDURF3tjS9eOlo2MzeW67qSuvxHQJy62SqAG2tuTQdYIS5ROQrlxaWwskR2OUUZaXn7PeDEmy5jNqZecTiHEdH1nypnsmXtaxUb3zGbj43s0Z8KtqXOCrFRw.gtz6Zya36PBzUCVUUgkJw_yeZTApP_SjlJeWU40WSWk&amp;dib_tag=se&amp;keywords=taba%2Bsquishy%2Banimals&amp;qid=1796590953&amp;sprefix=taba%2Bsquishy%2Banimal%2Caps%2C218&amp;sr=8-7&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+            </div>
+          </div>
+        </article>
+<article class="wish-card" data-travel="true">
+          <div class="wish-img-wrap">
+            <img src="https://m.media-amazon.com/images/I/711DEeH2kdL._AC_SL1500_.jpg" alt="Dalycro Emotional Dumpster Plush, Funny Dumpster Desk Accessories Decor | 6 Fire Plushies Included, Unique Desk Decor, Novelty Gifts for Wom" loading="lazy" />
+            
+            <span class="badge badge-travel">✈️ Travel-Friendly</span>
+          </div>
+          <div class="wish-body">
+            <div class="wish-title-row">
+              <h3 class="wish-title" title="Dalycro Emotional Dumpster Plush, Funny Dumpster Desk Accessories Decor | 6 Fire Plushies Included, Unique Desk Decor, Novelty Gifts for Wom" onclick="this.classList.toggle('expanded')">Dalycro Emotional Dumpster Plush, Funny Dumpster Desk Accessories Decor | 6 Fire Plushies Included, Unique Desk Decor, Novelty Gifts for Wom</h3>
+              <button type="button" class="copy-btn" data-copy="Dalycro Emotional Dumpster Plush, Funny Dumpster Desk Accessories Decor | 6 Fire Plushies Included, Unique Desk Decor, Novelty Gifts for Wom" onclick="copyName(this)" title="Copy full product name">📋</button>
+            </div>
+            
+            <div class="wish-footer">
+              <a class="shop-link" href="https://www.amazon.com/s?k=Dalycro%20Emotional%20Dumpster%20Plush%2C%20Funny%20Dumpster%20Desk%20Accessories%20Decor%20%7C%206%20Fire%20Plushies%20Included%2C%20Unique%20Desk%20Decor%2C%20Novelty%20Gifts%20for%20Wom" target="_blank" rel="noopener noreferrer">See Similar ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Last updated December 6, 2026 • Shared with family &amp; friends ❤️
+    </footer>
+  </div>
+
+  <script>
+    var activeKid = 'all';
+    var travelOnly = false;
+
+    function applyFilters() {
+      var sections = document.querySelectorAll('[data-kid-section]');
+      sections.forEach(function(sec) {
+        var kidId = sec.getAttribute('data-kid-section');
+        var showSec = activeKid === 'all' || kidId === activeKid;
+        sec.classList.toggle('hidden', !showSec);
+
+        var cards = sec.querySelectorAll('.wish-card');
+        cards.forEach(function(card) {
+          var isTravel = card.getAttribute('data-travel') === 'true';
+          card.classList.toggle('hidden', travelOnly && !isTravel);
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.getAttribute('data-kid') === activeKid);
+      });
+      var tBtn = document.getElementById('travelToggle');
+      if (tBtn) tBtn.classList.toggle('active', travelOnly);
+    }
+
+    function selectKid(kidId) {
+      activeKid = kidId;
+      applyFilters();
+    }
+
+    function toggleTravelOnly() {
+      travelOnly = !travelOnly;
+      applyFilters();
+    }
+
+    function copyName(btn) {
+      var text = btn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(function() {});
+      }
+      var orig = btn.textContent;
+      btn.textContent = '✓';
+      setTimeout(function() { btn.textContent = orig; }, 1200);
+    }
+  </script>
+</body>
+</html>
