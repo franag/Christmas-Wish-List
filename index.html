@@ -4,13 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%230ea5e9%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%2310b981%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url(%23bg)%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2214%22%20r%3D%222.2%22%20fill%3D%22%23fef08a%22%2F%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2212%22%20r%3D%222.5%22%20fill%3D%22%23fef08a%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2228%22%20width%3D%2236%22%20height%3D%2224%22%20rx%3D%224%22%20fill%3D%22%23dc2626%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%2221%22%20width%3D%2242%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%23ef4444%22%2F%3E%3Crect%20x%3D%2228.5%22%20y%3D%2221%22%20width%3D%227%22%20height%3D%2231%22%20fill%3D%22%23facc15%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2237%22%20width%3D%2236%22%20height%3D%225.5%22%20fill%3D%22%23facc15%22%2F%3E%3Cpath%20d%3D%22M32%2021%20C24%2010%2C%2014%2014%2C%2021%2021%20Z%22%20fill%3D%22%23fde047%22%2F%3E%3Cpath%20d%3D%22M32%2021%20C40%2010%2C%2050%2014%2C%2043%2021%20Z%22%20fill%3D%22%23fde047%22%2F%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2220%22%20r%3D%223.5%22%20fill%3D%22%23f59e0b%22%2F%3E%3C%2Fsvg%3E" />
   <title>🎄 Christmas Wish Lists</title>
   <style>
     :root {
-      --bg-top: #0f172a;
-      --bg-bot: #1e293b;
       --card-bg: #ffffff;
-      --text-main: #0f172a;
+      --text-main: #1e293b;
       --text-muted: #475569;
       --accent-red: #dc2626;
       --accent-green: #059669;
@@ -21,50 +20,139 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(160deg, #0b192c 0%, #153147 45%, #1b4332 100%);
-      color: #f8fafc;
+      background: linear-gradient(180deg, #dbeafe 0%, #f0f9ff 34%, #fffbeb 72%, #fef2f2 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      padding: 24px 16px 64px;
+      padding: 0 16px 64px;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .lights-strand {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      max-width: 1180px;
+      margin: 0 auto 14px;
+      padding-top: 6px;
+      border-top: 3px solid #14532d;
+      position: relative;
+      z-index: 2;
+    }
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 60% 60%;
+      background: var(--c);
+      box-shadow: 0 0 12px var(--c), 0 0 4px #ffffff;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+      animation-delay: var(--d);
+      position: relative;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #14532d;
+      border-radius: 2px;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.65; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+    .snow-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(14, 165, 233, 0.35);
+      opacity: 0.85;
+      animation: snowfall linear infinite;
+    }
+    @keyframes snowfall {
+      0% { transform: translateY(-20px) rotate(0deg); }
+      100% { transform: translateY(105vh) rotate(360deg); }
     }
     .container {
       max-width: 1120px;
       margin: 0 auto;
+      position: relative;
+      z-index: 2;
     }
     .hero {
       text-align: center;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 28px 20px;
+      background: linear-gradient(135deg, #dc2626 0%, #e11d48 52%, #b91c1c 100%);
+      color: #ffffff;
+      border: 4px solid #fde047;
+      border-radius: 30px;
+      padding: 24px 20px 22px;
       margin-bottom: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+      box-shadow: 0 18px 40px rgba(220, 38, 38, 0.22), inset 0 2px 0 rgba(255,255,255,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.22) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+    .hero-chars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 6px;
+    }
+    .char-svg {
+      width: 58px;
+      height: 58px;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.22));
+      animation: bob 3.2s ease-in-out infinite;
+    }
+    .hero-chars .char-svg:nth-child(2) { animation-delay: 0.4s; }
+    .hero-chars .char-svg:nth-child(3) { animation-delay: 0.8s; }
+    .hero-chars .char-svg:nth-child(4) { animation-delay: 1.2s; }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
     }
     .hero h1 {
-      margin: 0 0 10px;
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      letter-spacing: -0.02em;
-    }
-    .hero-sub {
-      margin: 0 auto 18px;
-      max-width: 680px;
-      color: #e2e8f0;
-      font-size: 1rem;
-      line-height: 1.55;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
+      letter-spacing: -0.01em;
+      text-shadow: 0 3px 10px rgba(127, 29, 29, 0.45);
     }
     .travel-banner {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      background: linear-gradient(135deg, rgba(14,165,233,0.22), rgba(16,185,129,0.22));
-      border: 1px solid rgba(56,189,248,0.45);
-      color: #e0f2fe;
-      padding: 12px 18px;
-      border-radius: 18px;
-      font-size: 0.95rem;
-      font-weight: 600;
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #fde047;
+      color: #991b1b;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 700;
       max-width: 720px;
-      text-align: left;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.12);
     }
     .controls {
       display: flex;
@@ -73,10 +161,12 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 26px;
-      background: rgba(15, 23, 42, 0.45);
-      padding: 12px 14px;
-      border-radius: 20px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 12px 16px;
+      border-radius: 22px;
+      border: 2px solid #bfdbfe;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+      backdrop-filter: blur(8px);
     }
     .tabs {
       display: flex;
@@ -85,10 +175,10 @@
     }
     .tab-btn {
       appearance: none;
-      border: 1px solid rgba(255,255,255,0.2);
-      background: rgba(255,255,255,0.08);
-      color: #f8fafc;
-      font-weight: 700;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font-weight: 800;
       font-size: 0.92rem;
       padding: 9px 15px;
       border-radius: 999px;
@@ -98,83 +188,98 @@
       gap: 6px;
       transition: all 0.15s ease;
     }
-    .tab-btn:hover { background: rgba(255,255,255,0.18); }
+    .tab-btn:hover { background: #fef2f2; border-color: #fca5a5; }
     .tab-btn.active {
-      background: #f59e0b;
-      color: #0f172a;
-      border-color: #fbbf24;
+      background: linear-gradient(135deg, #dc2626, #e11d48);
+      color: #ffffff;
+      border-color: #b91c1c;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.28);
     }
     .pill-count {
-      background: rgba(0,0,0,0.2);
-      padding: 1px 7px;
+      background: rgba(15,23,42,0.12);
+      padding: 1px 8px;
       border-radius: 999px;
       font-size: 0.78rem;
     }
+    .tab-btn.active .pill-count {
+      background: rgba(255,255,255,0.25);
+      color: #ffffff;
+    }
     .travel-toggle {
       appearance: none;
-      border: 1px solid rgba(56,189,248,0.45);
-      background: rgba(14,165,233,0.16);
-      color: #e0f2fe;
-      font-weight: 700;
+      border: 2px solid #7dd3fc;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-weight: 800;
       font-size: 0.9rem;
       padding: 9px 16px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s ease;
     }
+    .travel-toggle:hover { background: #bae6fd; }
     .travel-toggle.active {
       background: #0284c7;
       color: #ffffff;
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56,189,248,0.25);
+      border-color: #0369a1;
+      box-shadow: 0 0 0 3px rgba(56,189,248,0.28);
     }
     .kid-section {
       margin-bottom: 36px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
     }
     .kid-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed #fecaca;
     }
     .kid-header h2 {
       margin: 0;
-      font-size: 1.5rem;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.55rem;
+      color: #991b1b;
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .kid-avatar { font-size: 1.7rem; }
+    .kid-avatar { font-size: 1.75rem; }
     .kid-count {
-      background: rgba(255,255,255,0.12);
-      padding: 5px 12px;
+      background: #dcfce7;
+      border: 1.5px solid #86efac;
+      padding: 5px 13px;
       border-radius: 999px;
       font-size: 0.85rem;
-      font-weight: 700;
-      color: #fde68a;
+      font-weight: 800;
+      color: #166534;
     }
     .size-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin: -6px 0 16px;
+      margin: -4px 0 16px;
     }
     .size-pill {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: #fef9c3;
+      border: 1.5px solid #fde047;
       font-size: 0.84rem;
-      color: #f8fafc;
+      font-weight: 600;
+      color: #713f12;
     }
     .size-pill strong {
-      color: #fde68a;
+      color: #92400e;
     }
     .wish-grid {
       display: grid;
@@ -185,28 +290,32 @@
       background: var(--card-bg);
       color: var(--text-main);
       border-radius: 22px;
+      border: 2px solid #f1f5f9;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
     }
     .wish-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+      transform: translateY(-4px);
+      border-color: #fde047;
+      box-shadow: 0 16px 32px rgba(220, 38, 38, 0.14);
     }
     .wish-img-wrap {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #f1f5f9;
+      background: #ffffff;
+      border-bottom: 1px solid #f1f5f9;
       overflow: hidden;
+      padding: 8px;
     }
     .wish-img-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #f8fafc;
+      background: #ffffff;
       display: block;
     }
     .badge {
@@ -215,13 +324,13 @@
       font-weight: 800;
       padding: 4px 10px;
       border-radius: 999px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.16);
     }
     .badge-top {
       top: 10px;
       left: 10px;
-      background: #fef08a;
-      color: #854d0e;
+      background: #facc15;
+      color: #713f12;
     }
     .badge-travel {
       bottom: 10px;
@@ -232,7 +341,7 @@
     .badge-home {
       bottom: 10px;
       right: 10px;
-      background: #475569;
+      background: #64748b;
       color: #ffffff;
     }
     .wish-body {
@@ -250,7 +359,8 @@
     }
     .wish-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 0.98rem;
+      font-weight: 800;
       line-height: 1.35;
       color: #0f172a;
       display: -webkit-box;
@@ -279,12 +389,17 @@
       line-height: 1;
     }
     .copy-btn:hover {
-      background: #e2e8f0;
+      background: #fef3c7;
+      border-color: #fcd34d;
     }
     .wish-note {
       margin: 0;
       font-size: 0.85rem;
-      color: #475569;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 6px 10px;
       font-style: italic;
     }
     .wish-footer {
@@ -296,40 +411,58 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      padding: 9px 12px;
+      padding: 10px 12px;
       border-radius: 12px;
-      background: #f1f5f9;
-      color: #0f172a;
-      font-weight: 700;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      font-weight: 800;
       font-size: 0.86rem;
       text-decoration: none;
-      transition: background 0.15s ease;
+      box-shadow: 0 4px 10px rgba(5, 150, 105, 0.22);
+      transition: transform 0.14s ease, filter 0.14s ease;
     }
     .shop-link:hover {
-      background: #e2e8f0;
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
     .empty-card {
       grid-column: 1 / -1;
       text-align: center;
       padding: 28px;
       border-radius: 18px;
-      background: rgba(255,255,255,0.08);
-      color: #cbd5e1;
-      font-weight: 600;
+      background: #fef2f2;
+      border: 1.5px dashed #fca5a5;
+      color: #991b1b;
+      font-weight: 700;
     }
     footer {
       text-align: center;
-      margin-top: 40px;
-      color: #94a3b8;
+      margin-top: 32px;
+      color: #64748b;
       font-size: 0.85rem;
+      font-weight: 600;
     }
     .hidden { display: none !important; }
+    @media (max-width: 520px) {
+      .char-svg { width: 44px; height: 44px; }
+      .kid-section { padding: 14px; }
+    }
   </style>
 </head>
 <body>
+  <div class="snow-layer" aria-hidden="true"><span class="flake" style="left:9%;animation-duration:8s;animation-delay:0s;font-size:12px">❄</span><span class="flake" style="left:46%;animation-duration:10s;animation-delay:-1.3s;font-size:17px">❄</span><span class="flake" style="left:83%;animation-duration:12s;animation-delay:-2.6s;font-size:22px">❄</span><span class="flake" style="left:24%;animation-duration:14s;animation-delay:-3.9000000000000004s;font-size:12px">❄</span><span class="flake" style="left:61%;animation-duration:16s;animation-delay:-5.2s;font-size:17px">❄</span><span class="flake" style="left:2%;animation-duration:18s;animation-delay:-6.5s;font-size:22px">❄</span><span class="flake" style="left:39%;animation-duration:8s;animation-delay:-7.800000000000001s;font-size:12px">❄</span><span class="flake" style="left:76%;animation-duration:10s;animation-delay:-9.1s;font-size:17px">❄</span><span class="flake" style="left:17%;animation-duration:12s;animation-delay:-0.40000000000000036s;font-size:22px">❄</span><span class="flake" style="left:54%;animation-duration:14s;animation-delay:-1.700000000000001s;font-size:12px">❄</span><span class="flake" style="left:91%;animation-duration:16s;animation-delay:-3s;font-size:17px">❄</span><span class="flake" style="left:32%;animation-duration:18s;animation-delay:-4.300000000000001s;font-size:22px">❄</span><span class="flake" style="left:69%;animation-duration:8s;animation-delay:-5.600000000000001s;font-size:12px">❄</span><span class="flake" style="left:10%;animation-duration:10s;animation-delay:-6.900000000000002s;font-size:17px">❄</span><span class="flake" style="left:47%;animation-duration:12s;animation-delay:-8.2s;font-size:22px">❄</span><span class="flake" style="left:84%;animation-duration:14s;animation-delay:-9.5s;font-size:12px">❄</span><span class="flake" style="left:25%;animation-duration:16s;animation-delay:-0.8000000000000007s;font-size:17px">❄</span><span class="flake" style="left:62%;animation-duration:18s;animation-delay:-2.1000000000000014s;font-size:22px">❄</span></div>
+  <div class="lights-strand" aria-hidden="true"><span class="bulb" style="--c:#ef4444;--d:0s"></span><span class="bulb" style="--c:#facc15;--d:0.25s"></span><span class="bulb" style="--c:#22c55e;--d:0.5s"></span><span class="bulb" style="--c:#38bdf8;--d:0.75s"></span><span class="bulb" style="--c:#ec4899;--d:1s"></span><span class="bulb" style="--c:#ef4444;--d:0s"></span><span class="bulb" style="--c:#facc15;--d:0.25s"></span><span class="bulb" style="--c:#22c55e;--d:0.5s"></span><span class="bulb" style="--c:#38bdf8;--d:0.75s"></span><span class="bulb" style="--c:#ec4899;--d:1s"></span><span class="bulb" style="--c:#ef4444;--d:0s"></span><span class="bulb" style="--c:#facc15;--d:0.25s"></span><span class="bulb" style="--c:#22c55e;--d:0.5s"></span><span class="bulb" style="--c:#38bdf8;--d:0.75s"></span><span class="bulb" style="--c:#ec4899;--d:1s"></span><span class="bulb" style="--c:#ef4444;--d:0s"></span><span class="bulb" style="--c:#facc15;--d:0.25s"></span><span class="bulb" style="--c:#22c55e;--d:0.5s"></span></div>
   <div class="container">
     <header class="hero">
-      <h1>🎄 Christmas Wish Lists 🎁</h1>
+      <div class="hero-inner">
+        <div class="hero-chars">
+          <svg viewBox="0 0 80 80" class="char-svg" aria-hidden="true"><circle cx="40" cy="46" r="22" fill="#fde2c8"/><path d="M18 48 C18 68, 62 68, 62 48 C54 54, 26 54, 18 48 Z" fill="#ffffff"/><circle cx="32" cy="42" r="2.8" fill="#1e293b"/><circle cx="48" cy="42" r="2.8" fill="#1e293b"/><circle cx="27" cy="48" r="4" fill="#fda4af" opacity="0.75"/><circle cx="53" cy="48" r="4" fill="#fda4af" opacity="0.75"/><circle cx="40" cy="47" r="4.2" fill="#f87171"/><path d="M34 54 Q40 59 46 54" stroke="#dc2626" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M16 32 Q40 4 64 32 Z" fill="#dc2626"/><rect x="14" y="28" width="52" height="8" rx="4" fill="#ffffff"/><circle cx="62" cy="15" r="6" fill="#ffffff"/></svg>
+          <svg viewBox="0 0 80 80" class="char-svg" aria-hidden="true"><path d="M26 26 L18 10 M22 18 L14 17 M24 14 L27 8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><path d="M54 26 L62 10 M58 18 L66 17 M56 14 L53 8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/><ellipse cx="18" cy="36" rx="8" ry="5" fill="#b45309" transform="rotate(-20 18 36)"/><ellipse cx="62" cy="36" rx="8" ry="5" fill="#b45309" transform="rotate(20 62 36)"/><circle cx="40" cy="46" r="22" fill="#b45309"/><ellipse cx="40" cy="54" rx="14" ry="10" fill="#fde68a"/><circle cx="31" cy="42" r="3" fill="#1e293b"/><circle cx="49" cy="42" r="3" fill="#1e293b"/><circle cx="40" cy="50" r="5.5" fill="#ef4444"/><circle cx="38.5" cy="48.5" r="1.6" fill="#fecaca"/><path d="M34 58 Q40 63 46 58" stroke="#78350f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 80 80" class="char-svg" aria-hidden="true"><polygon points="10,44 22,38 22,50" fill="#fde2c8"/><polygon points="70,44 58,38 58,50" fill="#fde2c8"/><circle cx="40" cy="48" r="20" fill="#fde2c8"/><circle cx="33" cy="46" r="2.8" fill="#1e293b"/><circle cx="47" cy="46" r="2.8" fill="#1e293b"/><circle cx="28" cy="52" r="3.6" fill="#fda4af" opacity="0.8"/><circle cx="52" cy="52" r="3.6" fill="#fda4af" opacity="0.8"/><path d="M34 55 Q40 61 46 55" stroke="#dc2626" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M18 35 L40 8 L62 35 Z" fill="#16a34a"/><path d="M16 33 L26 39 L33 33 L40 39 L47 33 L54 39 L64 33 L62 28 L18 28 Z" fill="#dc2626"/><circle cx="40" cy="9" r="5" fill="#facc15"/></svg>
+          <svg viewBox="0 0 80 80" class="char-svg" aria-hidden="true"><circle cx="40" cy="50" r="21" fill="#ffffff" stroke="#bae6fd" stroke-width="2"/><circle cx="33" cy="45" r="2.8" fill="#0f172a"/><circle cx="47" cy="45" r="2.8" fill="#0f172a"/><polygon points="40,49 54,52 40,54" fill="#f97316"/><circle cx="28" cy="52" r="3.5" fill="#fda4af" opacity="0.75"/><circle cx="52" cy="52" r="3.5" fill="#fda4af" opacity="0.75"/><path d="M33 58 Q40 63 47 58" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="22" y="27" width="36" height="5" rx="2.5" fill="#1e293b"/><rect x="27" y="10" width="26" height="19" rx="3" fill="#1e293b"/><rect x="27" y="23" width="26" height="4" fill="#dc2626"/><rect x="22" y="65" width="36" height="7" rx="3.5" fill="#dc2626"/></svg>
+        </div>
+        <h1>🎄 Christmas Wish Lists 🎁</h1>
+      </div>
     </header>
 
     <div class="controls">
