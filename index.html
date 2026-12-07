@@ -431,6 +431,49 @@
       filter: brightness(1.06);
       transform: translateY(-1px);
     }
+    .claim-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      border: 1.5px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .claim-btn:hover {
+      background: #fee2e2;
+      border-color: #f87171;
+    }
+    .claim-btn.claimed {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #047857;
+    }
+    .claim-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+    .badge-claimed {
+      top: 10px;
+      right: 10px;
+      background: #059669;
+      color: #ffffff;
+    }
+    .wish-card.is-claimed {
+      opacity: 0.82;
+      border-color: #6ee7b7;
+    }
+    .wish-card.is-claimed .wish-img-wrap img {
+      filter: grayscale(18%);
+    }
     .empty-card {
       grid-column: 1 / -1;
       text-align: center;
@@ -576,6 +619,16 @@
         font-size: 0.66rem;
         border-radius: 8px;
       }
+      .claim-btn {
+        margin-top: 4px;
+        padding: 5px 4px;
+        font-size: 0.62rem;
+        border-radius: 8px;
+      }
+      .badge-claimed {
+        top: 4px;
+        right: 4px;
+      }
       footer {
         margin-top: 20px;
         font-size: 0.74rem;
@@ -615,10 +668,11 @@
         <h2><span class="kid-avatar">⭐</span> Diego's Wish List</h2>
       </div>
       <div class="wish-grid">
-        <article class="wish-card" data-travel="false">
+        <article class="wish-card" data-wish-id="wish_restored_1796593709842_1" data-kid-name="Diego" data-item-title="Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat" data-travel="false">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71-FlL0bALL._AC_SL1500_.jpg" alt="Ninja® CREAMi® Scoop &amp; Swirl 2-in-1 Pints and Lids, 2 Pack, XSK7PNTLD2 | Ninja® Creami® Scoop &amp; Swirl 2-in-1 Pints, Lids, and Nozzles.Compat" loading="lazy" />
             <span class="badge badge-top">⭐ Top Wish</span>
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-home">🏠 At-Home Size</span>
           </div>
           <div class="wish-body">
@@ -629,13 +683,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Ninja-Milkshake-Calories-Program-NC701/dp/B0DTJR3HTL/ref=sr_1_1?crid=K7R3S3VDTPXN&amp;dib=eyJ2IjoiMSJ9.Wj3FpdQhXIXjhf4b0RRTB4_aeFw5sCLe_HSHC__cPdTMhFWVGG7A5maRTyAFZ8w_6COwC19c0pJ-fFYc1wdNzWq2KTTpkWQ4US522PefjOz-RIGmDJzLSoI_a-VCaaXIR8HvSNGJrn49XEttgu8wZMwgI4mKAIC5oQmVT4GQIHVV4BwB8bpKWyVNHUHLewGSfzbGlYYUAHdDsSdLbRuMMPlJcIwR-EWTlHIJPxP6Vdk.46bnsnOWExOv8Ffsyjdpw3KgW3omxml7i9jEJrmzfDk&amp;dib_tag=se&amp;keywords=ninja%2Bswirl&amp;qid=1796590641&amp;sprefix=%2Caps%2C203&amp;sr=8-1&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="false">
+<article class="wish-card" data-wish-id="wish_restored_1796593709843_2" data-kid-name="Diego" data-item-title="Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream" data-travel="false">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71yWhWhjgKL._AC_SL1500_.jpg" alt="Ninja Creami Scoop &amp; Swirl 13-in-1 Ice Cream and Soft Serve Maker, NC701 | Ninja Creami Scoop and Swirl turns almost anything into ice cream" loading="lazy" />
             <span class="badge badge-top">⭐ Top Wish</span>
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-home">🏠 At-Home Size</span>
           </div>
           <div class="wish-body">
@@ -646,13 +702,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Ninja-Milkshake-Calories-Program-NC701/dp/B0DSJW8SFG/ref=sr_1_1?dib=eyJ2IjoiMSJ9.4YI5PWKKc2UtMKO_vj8Anz1M0kXgHfenZnjiGZR5qrzHLqLsMDN9fEQC2gIQjTeEVWQktKdFpmJV6MgHNi9D_NKjp41jA6aeAqdU4AyQL1dmGz62wS_4lWtWpMlJGK5L4wSXahXCyQFXHbWakNEnF4vMZ2GlGMo58v8o0Ob8Ce5ITuaNM0Q6nH75iz-pSF9Avut1nNEyMxDFsLR-fw0Z-hElJpHJa96adihTNjYA3Ig.l-QQrBDCZA-6KVbL6-7rw4H3yg4sXmqJO2u5ZpPU9wI&amp;dib_tag=se&amp;keywords=ninja%2Bswirl&amp;qid=1796590057&amp;sr=8-1&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796594203466_caro" data-kid-name="Diego" data-item-title="David&#39;s Fresh-Baked Jumbo Cookies with REESE&#39;S Peanut Butter Cups, 8x4.5oz | Fresh Baked, 8 Large Gourmet Cookies, Kosher Certified, Premium" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/81Zd0BvIP9L._SL1500_.jpg" alt="David&#39;s Fresh-Baked Jumbo Cookies with REESE&#39;S Peanut Butter Cups, 8x4.5oz | Fresh Baked, 8 Large Gourmet Cookies, Kosher Certified, Premium" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -663,13 +721,15 @@
             <p class="wish-note">“This is the only size container I could find so if you can find a smaller one”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Davids-Cookies-Fresh-Baked-Preservatives-All-Natural/dp/B000XA7V1I/ref=sr_1_2_sspa?crid=3PTQJG2YQYRS5&amp;dib=eyJ2IjoiMSJ9.J6ersW5qc4n5MjX8cvTNyE-QkXNlS919QTlQX0w3I7F-vZH5nCptRRKZC4p3wyhoBVbpZDkyDEI_0Nt7VHKUH7EL-P6IWLIR6PZXsmjrLNqfT8vLMF4O7qumPiBmN_iRf2xHC2Lw_lqQo8gCVh5VDPnISZWlc7S_o71izOEzXHm07gebbB3mqLlKTOGfSN-Gvpac5Fa50p9DTNMWkWD6pQbpiycKxcRPDeluLtdsqRYOIprOi6wjH2jXW4bX1AXgygYclP86jrpSHPta5w7pkurxZIUEdIWJpq5bBcLoJsM.s00bo9KBjxd1tspy7pgF26YP0VStcOUrz7yL1_WbcNc&amp;dib_tag=se&amp;keywords=david%2Bcookies%2Bpeanut%2Bbutter%2Bsmall&amp;qid=1796593572&amp;sprefix=david%2Bcookies%2Bpeanut%2Bbutter%2Bsmall%2B%2Caps%2C235&amp;sr=8-2-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_restored_1796593709843_3" data-kid-name="Diego" data-item-title="Visa Physical Gift Card $25 (plus $3.95 Purchase Fee) : Gift Cards" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71YDbVFEDaL._SL1500_.jpg" alt="Visa Physical Gift Card $25 (plus $3.95 Purchase Fee) : Gift Cards" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -680,13 +740,15 @@
             <p class="wish-note">“You can change this to any amount of money”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Visa-Gift-Card-plus-Purchase/dp/B07HJHK8Y5/ref=sr_1_11?crid=3CGY0JEIE6TD4&amp;dib=eyJ2IjoiMSJ9.TPkIWuPfTp5ckx-V_eMxnGispdsIGhuhf-Bd8ceESPG1pDw3FsbNmSBnzcjVOyg4IkcspGHgwZx_z12NLxhmZePOwPNYk2WUpSonGkhWvUE-l3nb2X4NG4ZOK1uz240XDkFxZsrtVsAsxWNPcMvFOHRIHnMKwmJ0DisIaCDcGEH4i_42Bo8gXnm3x4scywY4cRWpad4-0boV4p3-u0ZEAC0O9Ap3SLBuntqFjVD78rY84-XEfyHgya1gopFpbXfupgDqZdbVrvyiSRCm0WGn1vpQMIlXSc4RdvaPQe_ndUU.FZamuR9qMMNKPwS4P3fP8SfCy2IjpzQv8N48SoiqaYg&amp;dib_tag=se&amp;keywords=gift+card+visa+10-200&amp;qid=1796592896&amp;sprefix=gift+card+visa+10-200%2Caps%2C227&amp;sr=8-11" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_restored_1796593709843_4" data-kid-name="Diego" data-item-title="Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy," data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61ynjJPhSAL._AC_SL1500_.jpg" alt="Creality PLA 3D Printer Filament, Black &amp; White, 2-Pack, 2KG Total | PLA Filament 1.75mm, Smooth Printing, Neatly Wound, +/-0.02mm Accuracy," loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -697,6 +759,7 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Creality-Filament-Printing-No-Tangling-Performance/dp/B0C4TNQZYY/ref=sr_1_11?crid=2185LABULS859&amp;dib=eyJ2IjoiMSJ9.WJgq1MKTu3cBfUfiz_6iIFFEIUrKybeYF6-nN3zhYaWzBUGGE_TvYws2fHgknWgrsfopmdgzU7vrwDgLicMIqRUccRPlUZ6iHrJ3_9oo5Nu9gdiCND3tMq6Cq5OwA2gFLrxCfNd85Jn8UUXywR10rJUQCxf7RT2xHB1TVaRTjH55EVokhWmeEzG68PeACKXeXqxf95m8VD7NI_1ZJFTPMhSRAvX2fdnILLjwQy_QGlY.Fgt8Cz5zPzXCwcpYk4BVgBHn2i9JyCw7KlCtIXLFvVI&amp;dib_tag=se&amp;keywords=filament&amp;qid=1796590489&amp;sprefix=Fil%2Caps%2C207&amp;sr=8-11&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
@@ -708,10 +771,11 @@
         <h2><span class="kid-avatar">🧝‍♀️</span> Olivia's Wish List</h2>
       </div>
       <div class="wish-grid">
-        <article class="wish-card" data-travel="true">
+        <article class="wish-card" data-wish-id="wish_1796599011921_9s3a" data-kid-name="Olivia" data-item-title="Handmade Hamster Squishy Toy, Cute Stress Relief Fidget Squeeze Toy | Soft Solid Silicone Slow Rising Squishy, Fuzzy Animal Sensory Toys for" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71-Qr7CS39L._AC_SL1500_.jpg" alt="Handmade Hamster Squishy Toy, Cute Stress Relief Fidget Squeeze Toy | Soft Solid Silicone Slow Rising Squishy, Fuzzy Animal Sensory Toys for" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -722,13 +786,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Handmade-Squishy-Hamster-Realistic-Silicone/dp/B0DTJWCMWC/ref=sr_1_7?crid=16XCYLBV1ACA5&amp;dib=eyJ2IjoiMSJ9.BGAfRnK6JGQ52nz7ALaED2AZqBdUdBgOnDv3Y6FdXWzR_iZHwVrxPtWb68OWTKN7tZIzlDmGAD2ZBxHdhfei_8sXocOQHaCp-W0GH1T8v6L4K9vGHZ99YPxgNv-d91IzAEVTXsAf8xsMkueJVrWaKwwMMqR4_g3U_Xneshs2gj2pXdqNmLjWDURF3tjS9eOlo2MzeW67qSuvxHQJy62SqAG2tuTQdYIS5ROQrlxaWwskR2OUUZaXn7PeDEmy5jNqZecTiHEdH1nypnsmXtaxUb3zGbj43s0Z8KtqXOCrFRw.gtz6Zya36PBzUCVUUgkJw_yeZTApP_SjlJeWU40WSWk&amp;dib_tag=se&amp;keywords=taba%2Bsquishy%2Banimals&amp;qid=1796590953&amp;sprefix=taba%2Bsquishy%2Banimal%2Caps%2C218&amp;sr=8-7&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598979019_3jiw" data-kid-name="Olivia" data-item-title="Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/51K3xfOgEpL._AC_SL1000_.jpg" alt="Talkie Toys Products Poop Button - 20 Fart Sounds - Funny Prank Gift | Hilarious fart sound effects with LED light. Fun prank toy &amp; gag gift" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -739,13 +805,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/sspa/click?ie=UTF8&amp;spc=MTozMTM0MDYyMjU4NjcxMDc1OjE3OTY1OTEwNzE6c3BfbXRmOjMwMDYzNTY1MDY1ODcwMjo6MDo6&amp;url=%2FTalkie-Toys-Products-Poop-Button%2Fdp%2FB0DB86Q6NP%2Fref%3Dsr_1_21_sspa%3Fcrid%3DP65A67XCFUE8%26dib%3DeyJ2IjoiMSJ9.-JMJPX6m-uPxGd70sxOar3YWVhKIBN14hdd23pXIOw_6afcyoHABcp8Oz6am3gQosjTOLNPzRdUiE8Nb7JMabWd6OS08042HIDp_2TAD9nbtcT8j4C-8EyKf8JRZ1C4fEYF5jW6ivgIuvKlghd19MwQCCakETZu24uNoDIn0CQIwuhj9nu4Ov1p_lRqbl1NDKzDUE68a0ryMJJY0F6Kb5uenH8lTWToxusEDu3fRaFxiX5kbZuliNVntC5lBcURHUMlEuY44NDfNpfPBBI10fhDZyTRh6b7ZESNfwv_GSvw.S_d7e9ddV-znaW4mXsjrSfLE0kuKlOsQdVNANerFuYM%26dib_tag%3Dse%26keywords%3Dfun%2Btoys%2Bfor%2Bkids%2B10-12%26qid%3D1796591070%26sprefix%3D%252Caps%252C205%26sr%3D8-21-spons%26sp_csd%3Dd2lkZ2V0TmFtZT1zcF9tdGY%26psc%3D1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598924269_637b" data-kid-name="Olivia" data-item-title="MeMoShe Personalized Heart Name Necklace for Women Custom Choker Nameplate Necklace 18K Gold Plated Lucky Necklace Christmas Jewelry Gifts:" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/51W+1E0FbZL._AC_SL1001_.jpg" alt="MeMoShe Personalized Heart Name Necklace for Women Custom Choker Nameplate Necklace 18K Gold Plated Lucky Necklace Christmas Jewelry Gifts:" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -756,13 +824,15 @@
             <p class="wish-note">“Color: Gold, Name: Olivia”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/gp/aw/d/B0BBLW6SJP?pd_rd_plhdr=t&amp;hsa_cr_id=0&amp;qid=1796598859&amp;sr=1-3-5a5562f9-fdfd-4101-9f9d-d76aa9998432&amp;i=aps&amp;aref=fCrwHiSa4C&amp;_encoding=UTF8&amp;ref_=sbx__sbtcd2_asin_2_img&amp;pf_rd_p=90f77631-9599-4fe0-95f8-a40adfe1c762&amp;pf_rd_r=8RDVP6CD78XWB2M4SMKX&amp;pd_rd_wg=jwE4x&amp;pd_rd_w=q6avR&amp;content-id=amzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762%3Aamzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762&amp;pd_rd_r=a7733c55-0743-468b-826d-26449d6d1c24&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598805954_ijqx" data-kid-name="Olivia" data-item-title="Hypoallergenic Heart Stud Earrings for Girls Kids Teen Tween Gifts for Girl | You Are Loved Gifts for Girls 8-12 Tween Teen Daughter Grandda" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/8143qsTCt5L._AC_SL1500_.jpg" alt="Hypoallergenic Heart Stud Earrings for Girls Kids Teen Tween Gifts for Girl | You Are Loved Gifts for Girls 8-12 Tween Teen Daughter Grandda" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -773,13 +843,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Hypoallergenic-Earrings-Daughter-Granddaughter-Message/dp/B0H2H9G55S/ref=sr_1_10?crid=3R14502Q69KW&amp;dib=eyJ2IjoiMSJ9.WfEatsfs8ZuxX08z0OUeanvoQhQKgBhxFVIiI4UguSVjWkpFfhMZuTuRS2U5hmWvyouLKyjZlXjFZ2Ro1AQs3cymgHgHIoG9BLaW2s0vJK_JYIVWEo28QWrWRgf9zpwKFZaC2WyebAFNlR0t_VfgsDgrZqG5h4fu48Z2-6Tgw3hlApxWUiM7tgWOzZxH1Cs0wWqkiFZ62bl1ysVm66ac8MNvo8JnoiaCkIT9X14l4Ih78mte0VmlAhTaTxptnhOgO9R0hw5_1ouST7PhOIdZkpjKfeSqfkAYQ_ngo0o6hb0.4tQ9gm4SwYT81XZ2f8-6MqosLcnhd_0Cr0iy_jNOA34&amp;dib_tag=se&amp;keywords=girls%2Bearrings%2Bage%2B9-10&amp;qid=1796598770&amp;sprefix=girls%2Bearrings%2Bage%2B9-10%2Caps%2C215&amp;sr=8-10&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598766687_82qs" data-kid-name="Olivia" data-item-title="Ritach Pearl Earrings for Women Girls, Gold Dangle Drop Earrings for Girls | Heart Pearl Earrings for Girls Women,Hypoallergenic Gold Earrin" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/51OaIDPzluL._AC_SL1500_.jpg" alt="Ritach Pearl Earrings for Women Girls, Gold Dangle Drop Earrings for Girls | Heart Pearl Earrings for Girls Women,Hypoallergenic Gold Earrin" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -790,13 +862,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Ritach-Pearl-Earrings-Women-Dangle/dp/B0GWMWFL8Y/ref=sr_1_4_sspa?crid=3R14502Q69KW&amp;dib=eyJ2IjoiMSJ9.KK3F3nk0DrZtLaeS6Y7F-XvoQhQKgBhxFVIiI4UguSU7g9JgyCehUvVC5OW_mO8mTEGNoHAtsl6Peksqfs9CvBC_q0QG15_eUpdELCDw5qgkR49igNGeazicjAPsV9UlyZ7NcQB47WOL-HXYCCQbbS7gEiEFs9fHfkEOafyz2VLhcKpnsRkPylo0ckKStLGovPXbDHxQqs45G5SCEZdqCxE9CUmg5FlOJDD8u5X_hJmf67bajR2hp8EofG6B4RnoyQogx0pZYsvzW4QWR77sMXSNQf4tptO-25XZEIEnz14.T4TgWoqXpOBLXshFelb5qSoPGHMRBxiJKauLOFJZKJA&amp;dib_tag=se&amp;keywords=girls%2Bearrings%2Bage%2B9-10&amp;qid=1796598739&amp;sprefix=girls%2Bearrings%2Bage%2B9-10%2Caps%2C215&amp;sr=8-4-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598627237_dz7i" data-kid-name="Olivia" data-item-title="SHENHE Girl&#39;s Smocked Ruched A Line Swing Layered Flowy Cami Short Dress | Girls Dresses,Dresses for Teens,Girls Summer Dress,Outfits for Gi" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61vJFzFynhL._AC_SL1500_.jpg" alt="SHENHE Girl&#39;s Smocked Ruched A Line Swing Layered Flowy Cami Short Dress | Girls Dresses,Dresses for Teens,Girls Summer Dress,Outfits for Gi" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -807,13 +881,15 @@
             <p class="wish-note">“Size: 9 years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/SHENHE-Smocked-Ruched-Layered-Shoulder/dp/B0F43FXKXD/ref=sxin_10_pa_sp_search_thematic_sspa?content-id=amzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b%3Aamzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;cv_ct_cx=girls%2Bcasual%2Bdress%2Bage%2B9-10&amp;keywords=girls%2Bcasual%2Bdress%2Bage%2B9-10&amp;pd_rd_i=B0D451GH4P&amp;pd_rd_r=b31f07de-6d10-42cc-8843-2d417b7a466b&amp;pd_rd_w=FTUlL&amp;pd_rd_wg=XV5cf&amp;pf_rd_p=8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;pf_rd_r=R5S2K6VC1XBYFHCZVVM6&amp;qid=1796598537&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;sr=1-3-4a82bf2c-99de-49d4-8c6e-1b9c06d4b176-spons&amp;aref=4DG43gvd8O&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598603136_2psr" data-kid-name="Olivia" data-item-title="SHENHE Girl&#39;s Smocked Ruched A Line Swing Layered Flowy Cami Short Dress | Girls Dresses,Dresses for Teens,Girls Summer Dress,Outfits for Gi" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/611xIwNFqjL._AC_SL1500_.jpg" alt="SHENHE Girl&#39;s Smocked Ruched A Line Swing Layered Flowy Cami Short Dress | Girls Dresses,Dresses for Teens,Girls Summer Dress,Outfits for Gi" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -824,13 +900,15 @@
             <p class="wish-note">“Size: 9 years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/SHENHE-Smocked-Ruched-Layered-Shoulder/dp/B0F2F732DK/ref=sxin_10_pa_sp_search_thematic_sspa?content-id=amzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b%3Aamzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;cv_ct_cx=girls%2Bcasual%2Bdress%2Bage%2B9-10&amp;keywords=girls%2Bcasual%2Bdress%2Bage%2B9-10&amp;pd_rd_i=B0D451GH4P&amp;pd_rd_r=b31f07de-6d10-42cc-8843-2d417b7a466b&amp;pd_rd_w=FTUlL&amp;pd_rd_wg=XV5cf&amp;pf_rd_p=8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;pf_rd_r=R5S2K6VC1XBYFHCZVVM6&amp;qid=1796598537&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;sr=1-3-4a82bf2c-99de-49d4-8c6e-1b9c06d4b176-spons&amp;aref=4DG43gvd8O&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598511287_syu0" data-kid-name="Olivia" data-item-title="2Bunnies Girls Tween Teen Bodycon Ruched Spaghetti Strap Metallic Shimmer Sequin Party Dance Mini Dress (US, Age, 8 Years, Shimmer Black): C" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71xUIetO4RL._AC_SL1500_.jpg" alt="2Bunnies Girls Tween Teen Bodycon Ruched Spaghetti Strap Metallic Shimmer Sequin Party Dance Mini Dress (US, Age, 8 Years, Shimmer Black): C" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -841,13 +919,15 @@
             <p class="wish-note">“Size: 8 years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/2Bunnies-Bodycon-Spaghetti-Metallic-Shimmer/dp/B0FBG594J9/ref=sr_1_6?crid=37RQP50WI8K8K&amp;dib=eyJ2IjoiMSJ9.i7D1cfvTTQJ1qkzaY6GXf1FrZB1t4JIe19Y5A0qzmvN1s7w_thgDUBDiY7OEeDEdIuArFCaLzQGEggTopXwo1x9OnjW6U7K8feeqs2cOrYtU-5Q8eAYgto53BBeU-6SO2TylmHkRvGgtkhUPhEjaNpDKWBWoSfo4F3mDKa1VuG-KzA0Gr9uP405Y-eSAYzj96lTjE57DYDvcQ0uTpxwTIOUY60jXHYY4YVrLx6tK6Kqehx5sUlj1yD_D01huTaegd_Dk_gf5fKWHfTjTEMGLRMAEDW9moxrYCxYkCKQ6wnM.gK60Io4Z2CPk_kuJM5E1HmXJ-rNFt6XaQvni8_skT78&amp;dib_tag=se&amp;keywords=girls%2Bgold%2Bblack%2Bsparkle%2Bnew%2Byears%2Bdress%2Bage%2B9-10%2Bstrapless&amp;nsdOptOutParam=true&amp;qid=1796598418&amp;sprefix=girls%2Bgold%2Bblack%2Bsparkle%2Bnew%2Byears%2Bdress%2Bage%2B9-10%2Bstraples%2Caps%2C165&amp;sr=8-6&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598344703_phyr" data-kid-name="Olivia" data-item-title="IBTOM CASTLE Girls Dress Cami A-line Flowy Party Dresses Red 9Y | Spaghetti Straps Smocked Ruched Double Layered Dress for Tween Beach Tea P" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/51-eMiOtX3L._AC_SL1001_.jpg" alt="IBTOM CASTLE Girls Dress Cami A-line Flowy Party Dresses Red 9Y | Spaghetti Straps Smocked Ruched Double Layered Dress for Tween Beach Tea P" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -858,13 +938,15 @@
             <p class="wish-note">“Size: 9 Years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/IBTOM-CASTLE-Spaghetti-Princess-Homecoming/dp/B0FCC36RFF/ref=sr_1_1_sspa?crid=KDW99V4U6D9&amp;dib=eyJ2IjoiMSJ9.yjmPjitqlkUPCuNNtOo7KzuhgNKZUzl4BwFKLKnOXJsU-Mr4f6o5VjIeZahnQYhQLK4Emw0mIfv-jeT30JTYNeSfA9t_jDtbvrZoUekrzar6pON-ickuLORt-7L5V45LMYorbGm6osQzpVjjp4QSSWJHrPsJCUBjRPIwNUsGlCoPT5BuaI3_u4b5KHfP8OLxBivhaAHSRKJWrrhKEJ9HKUne3EAzRgF6DnnyS7XHU_Cb0NDT__f8RPbANVUJ_6zJKaDkHZrjNFxxFpDjcMUr1pO9tnfeluNFzT9l6l_fDAg.Vo4g5YXwLRzIYtXGi038Q1Zup5-in8509P7fS-Ti2rg&amp;dib_tag=se&amp;keywords=red%2Bfashion%2Bchristmas%2Bdress%2Bgirls%2B9-10&amp;qid=1796598301&amp;sprefix=red%2Bfashion%2Bchristmas%2Bdress%2Bgirls%2B9-10%2Caps%2C194&amp;sr=8-1-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598207769_ruar" data-kid-name="Olivia" data-item-title="LAURMOSA Girls Dress Shoes Kids High Heels Flower Girl Shoes White Size 3 | Girls Dress Sandals, Little Girl Heels, Big Kids Wedges Sandals," data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61WUk6wOHIL._AC_SL1500_.jpg" alt="LAURMOSA Girls Dress Shoes Kids High Heels Flower Girl Shoes White Size 3 | Girls Dress Sandals, Little Girl Heels, Big Kids Wedges Sandals," loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -875,13 +957,15 @@
             <p class="wish-note">“Size: 3 big kid”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/LAURMOSA-Platform-Adjustable-Princess-L1038NuNude/dp/B0DT9546PT/ref=sr_1_1_sspa?crid=1CFRLOBZUY9HQ&amp;dib=eyJ2IjoiMSJ9.Ke6XphZ1Sng9eeVI1Lbw59LEVUV3SJ7ttHN-D6rWeznvqWH23S7xfGBVmgVvyGrtgAQsaHoBqrEbpgmIgAnwkYCHfYFrrjaJOjfDizi5BWhS9UXkxgNaPvNZP6TXf6IozuITz8D8jjusrhFLlLbeFXLVzFdQrZ8DzQAPTllSXPUl0W47TPOqCw61f8W3ZAo6flKU-k0T1gtqpHuB7q_tzrgjB_W4t1enTpwK9qlGuf9SHSj6gvDOvF_CXIyRu89EPSK1wI5Z_GEmKaqj1oGQWZWs29YTO9Tqan4Lvb_ii_Y.uMNnKDYbw3__f_XDGwTWDT1v2I0G6bU0VP-iWQSsSdI&amp;dib_tag=se&amp;keywords=girls%2Bheeled%2Bsandals&amp;qid=1796598150&amp;sprefix=girls%2Bheeled%2Bsandals%2Caps%2C205&amp;sr=8-1-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796598104936_mfm7" data-kid-name="Olivia" data-item-title="Size 9 10 Girls Clothes 3 Piece Jacket Cami Top Pants Outfits (Red 9-10Y） | 3 Piece Outfits, Size 9 10 Girls Clothes, Jacket, Cami Top, Wide" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/616nsHJuBML._AC_SL1500_.jpg" alt="Size 9 10 Girls Clothes 3 Piece Jacket Cami Top Pants Outfits (Red 9-10Y） | 3 Piece Outfits, Size 9 10 Girls Clothes, Jacket, Cami Top, Wide" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -892,13 +976,15 @@
             <p class="wish-note">“Size: 9-10 years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Clothes-Hoodied-Sweatshirt-Wide-leg-Suitable/dp/B0H3Z5KCCG/ref=sr_1_66?crid=5FZJCD1SDN0B&amp;dib=eyJ2IjoiMSJ9.l8bSnwcmvkaHEVrnhlpPxsp23N0ZLmAjkcKylMXHiIX1jd03QvA3_OGC2-cfNNwHBkAN7BRv6H-GImwol21Wrr7S6aCTJs7flIWAXkAULLtLOCJfJVoDpJ858WLjFC7ClwctbQPvUfg0UALdiQvW7tRV2GZ6emvqSaafZNvF_2ow4btCAraEYw5oOW42HE_PXcdiX3LwAU-yuOzaqid6mxR5fpuXZ66rUYUDIHyZrP5NIJT15NdUxBk8xhIclCSWBYGd88nIMm1QSHA5zFj2yuyzwEkLUhwhejwoyQhJFm8.O_QnVR4Vsd0HiHuENA55GFXSytrrqmAIc7xW5emsNrY&amp;dib_tag=se&amp;keywords=girls%2Btops%2Bold&amp;qid=1796598038&amp;sprefix=girls%2Btops%2Bold%2Caps%2C233&amp;sr=8-66&amp;xpid=2f-jZiM9GNuc0&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597992503_c87m" data-kid-name="Olivia" data-item-title="LessonZoo 3 Pack Girls Long Sleeve Shirts Cotton Ribbed Tops 9-10Y 3Color | Stretch Fitted Undershirts, Soft Crew Neck Tees, Comfortable Bas" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/81yTzzrP1OL._AC_SL1500_.jpg" alt="LessonZoo 3 Pack Girls Long Sleeve Shirts Cotton Ribbed Tops 9-10Y 3Color | Stretch Fitted Undershirts, Soft Crew Neck Tees, Comfortable Bas" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -909,13 +995,15 @@
             <p class="wish-note">“Size: 9-10 Years”</p>
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/LessonZoo-Sleeve-Layering-Crewneck-Undershirts/dp/B0FWC1QRHH/ref=sr_1_42?crid=5FZJCD1SDN0B&amp;dib=eyJ2IjoiMSJ9.gvcQRASbgR1cL_Z78x_ahdHNBqAu3qyFlMTm4Kdl-Omc7nDvWMcKk3zpobTFzuV2pMxF9YVQbhdTtuW5bkXtAlpfZZ2KZXi2bUqqGb0FdGJZ-yLa5qma-KAB5LJElHeRPQYbUgfFjpN7ZOMaacfAPPPoXze9-XV-nS1KBjFkx92kWheyCLh5gItSz7iLr_fRNVH7To1i7LZB5y4SIEQr7Ak-rLskGDB4MZx4gXtbIEnueo3d801UyZCF2XAK_UK1JRi3QNItwvx9wlJhFUitmNdVafeDpTd28oODq3ewbKQ.K3lbOZ4lF4ioa4A_KRb6SGHEetfE0ehLxvlR4r1fmcg&amp;dib_tag=se&amp;keywords=girls%2Btops%2Bold&amp;qid=1796597872&amp;sprefix=girls%2Btops%2Bold%2Caps%2C233&amp;sr=8-42&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597843520_dz3e" data-kid-name="Olivia" data-item-title="Apple Watch SE 3 GPS + Cellular 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band - S/M. Fitness + Sleep + Cycle Tracking, Heart Ra" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61SqiiCnaVL._AC_SL1500_.jpg" alt="Apple Watch SE 3 GPS + Cellular 40mm Smartwatch | Starlight Aluminum Case, Sand Sport Band - S/M. Fitness + Sleep + Cycle Tracking, Heart Ra" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -926,13 +1014,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Apple-Cellular-Smartwatch-Midnight-Aluminum/dp/B0HJB73N19/ref=sr_1_3?crid=1H8ZJGSB9ETKR&amp;dib=eyJ2IjoiMSJ9.MqDoPXSp8bzyf2mdLWRRsz1PYR8d6XG_QXxa17UKk6SqXLu2KkZQGTi9D2zaQ5dPN2u7Ssow0ul26zvc70mnE4exCin3Q07zDL2QM9Zexxc2XVF468cJKFh9PfvcqfQ8aCTHe-OerkdDVB7XPgczEYlaUCZkOM7NWYzEgFTZMH4qPPnFy15W2Q_LqbLQXy3sWLQ2TwcsxUFW66nq6fRhqkxHqL9JvAX6UOPg5Eyt-mw.qcNT7NZgQzWZhNy1vK0pH8mtm3MWJ3kZhKfL_hj8A_k&amp;dib_tag=se&amp;keywords=Apple%2BWatch%2BSE%2B3%2BGPS%2B%2B%2BCellular%2B40mm&amp;nsdOptOutParam=true&amp;qid=1796597796&amp;sprefix=apple%2Bwatch%2Bse%2B3%2Bgps%2B%2B%2Bcellular%2B40mm%2Caps%2C225&amp;sr=8-3&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597629770_rkj2" data-kid-name="Olivia" data-item-title="Glitter Girls 14-Inch Doll Accessories Camping Set, Tent and Bedding | Colorful play tent with tie-open flaps, rainbow sleeping bag, pillow," data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71lQXX4vejL._AC_SL1500_.jpg" alt="Glitter Girls 14-Inch Doll Accessories Camping Set, Tent and Bedding | Colorful play tent with tie-open flaps, rainbow sleeping bag, pillow," loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -943,13 +1033,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Glitter-Girls-Dolls-Accessories-Childrens/dp/B08Z6TGK3T/ref=sr_1_8?crid=29ZXF9YGU3EPD&amp;dib=eyJ2IjoiMSJ9.-pOrWuaO1GTeW37qYmyvvNLWJVG-HCk5R4BSRhwKoMT3rW3v-FF_xWIz0D8DRBLJeC8ks5jZXzuSGG-wMG7-1sVKEPbumYksO840UdAi4XUwFgfcTraMqBc2siXp7nMhS0l05v0YDKn_ie-UvgcWB7HTepfN-dUazXF9SzuZRsFrsJ1IQzAgchhrh8THeJzR2myIvMhIPHSJXwNsrp179HOMqcdnJ0d_ip8TVSzIMawd-AD75GoHr2n0rLKLB219VxgGnIA2ynvQwFSgFwWOUzRZD0GY4C2njrIICk7UYC4.XnRt1mGc0CGO0hDUBZNTiO0KdO9-ALxe3FRAxyn0llY&amp;dib_tag=se&amp;keywords=tent%2Bfor%2Bbarbie%2Bdoll&amp;qid=1796597513&amp;sprefix=tent%2Bfor%2Bbarbie%2Bdol%2Caps%2C207&amp;sr=8-8&amp;th=1#averageCustomerReviewsAnchor" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597330530_xig3" data-kid-name="Olivia" data-item-title="Emotional Support Pizza, Cuddly Stuffed Animals by Relatable | Pizza Plush and Cute Stuff, Funny Gift Ideas for All Ages, Includes 5 Plushie" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/81GeRU9ZN0L._AC_SL1500_.jpg" alt="Emotional Support Pizza, Cuddly Stuffed Animals by Relatable | Pizza Plush and Cute Stuff, Funny Gift Ideas for All Ages, Includes 5 Plushie" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -960,13 +1052,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/dp/B0CTKXT2Q4?plpRedirect=mhFallback&amp;ref=clp_hp_h_pc&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597175564_qb4u" data-kid-name="Olivia" data-item-title="Santa Cookie Elf Candy Snowman Christmas Edition Holiday Card Game by Taco Cat Goat Cheese Pizza | Great for Stockings and White Elephant Gi" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61XqLCh3CxL._SL1500_.jpg" alt="Santa Cookie Elf Candy Snowman Christmas Edition Holiday Card Game by Taco Cat Goat Cheese Pizza | Great for Stockings and White Elephant Gi" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -977,13 +1071,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Santa-Cookie-Elf-Candy-Snowman/dp/B07TWBS42T/ref=sr_1_5?crid=RUSTTEPJ4F7M&amp;dib=eyJ2IjoiMSJ9.sfu9cLqlZngJZrGSh5_dsSbnxaUjeSJmKKOS66lH4LTvj0xgpmcHweHPUeFQEtg0iLfyw9AACS2xLkEikrBgasdTi9GaodCBXt8PkClv8F2fKxC5rs6t04r-XX1Pg-Htp0SsP3Z_1qQMMlUhS89jHh7paKmYUtLkEz_lk-SFHfCFi7-pzvo22DO7ZFLVzAotX5X2Kf2DIbdk4dFPaAvgFw.vRti4yRf9ahMVSW1Z-u6FwU72zXEeYjl4m7nfZtH_4s&amp;dib_tag=se&amp;keywords=jumbo+taco+cat+cheese+pizza+variation&amp;qid=1796597083&amp;sprefix=jumbo+taco+cat+cheese+pizza+variation%2Caps%2C213&amp;sr=8-5" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597047382_tr30" data-kid-name="Olivia" data-item-title="I IHAYNER Mini Leather Backpack Purse for Teen Girls 3-Pieces Fashion Backpack Cute Travel Daypacks Women Pompom Backpack Shoulder Bag Black" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71wXVJ0L7FL._AC_SL1500_.jpg" alt="I IHAYNER Mini Leather Backpack Purse for Teen Girls 3-Pieces Fashion Backpack Cute Travel Daypacks Women Pompom Backpack Shoulder Bag Black" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -994,13 +1090,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Backpack-3-Pieces-Daypacks-Shoulder-Off-White/dp/B0B1D2DVG8/ref=sr_1_5_sspa?crid=3J6IWKA992942&amp;dib=eyJ2IjoiMSJ9.7NwEb-qq7o8B28lEUyF-VDr5aGUL4o-qzbzlwVh2WWV-ZkyqPP4gBQ16yia8uThUORW6rJZalgifrEHtM8HAQpbrQJLOX9iccTB9xqcBU9tp7A7Q-9h3eONxA4iU7ZuUUbxaCxSv-sBQ8PzANK6bscmv6ogcIEJCy7AE51EYxKefyc0vqB59K-_KU531V7RZjfvg25LnidATGr9XZZa5loLusVC1XmA3Jsd9wyVNKecvcdd2miPv1mW2jD8PbHE-GPQd4ixJv7v6EjcpYBZWmdSCI3ePqMBi9Pg5slA_Y54.-_lFSnWvG_UQ4q0ZSmDgn_8hfep4CJXqWulr9XWwYSs&amp;dib_tag=se&amp;keywords=girls%2Bage%2B10%2Bpurse%2Bleather%2Bbackpack&amp;qid=1796596973&amp;sprefix=girls%2Bage%2B10%2Bpurse%2Bleather%2Bbackpack%2Caps%2C204&amp;sr=8-5-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796597032033_4e2y" data-kid-name="Olivia" data-item-title="I IHAYNER Mini Leather Backpack Purse for Teen Girls 3-Pieces Fashion Backpack Cute Travel Daypacks Women Pompom Backpack Shoulder Bag Off-W" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71heeiSBqkL._AC_SL1500_.jpg" alt="I IHAYNER Mini Leather Backpack Purse for Teen Girls 3-Pieces Fashion Backpack Cute Travel Daypacks Women Pompom Backpack Shoulder Bag Off-W" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1011,13 +1109,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Backpack-3-Pieces-Daypacks-Shoulder-Off-White/dp/B0B1D3N5RG/ref=sr_1_5_sspa?crid=3J6IWKA992942&amp;dib=eyJ2IjoiMSJ9.7NwEb-qq7o8B28lEUyF-VDr5aGUL4o-qzbzlwVh2WWV-ZkyqPP4gBQ16yia8uThUORW6rJZalgifrEHtM8HAQpbrQJLOX9iccTB9xqcBU9tp7A7Q-9h3eONxA4iU7ZuUUbxaCxSv-sBQ8PzANK6bscmv6ogcIEJCy7AE51EYxKefyc0vqB59K-_KU531V7RZjfvg25LnidATGr9XZZa5loLusVC1XmA3Jsd9wyVNKecvcdd2miPv1mW2jD8PbHE-GPQd4ixJv7v6EjcpYBZWmdSCI3ePqMBi9Pg5slA_Y54.-_lFSnWvG_UQ4q0ZSmDgn_8hfep4CJXqWulr9XWwYSs&amp;dib_tag=se&amp;keywords=girls%2Bage%2B10%2Bpurse%2Bleather%2Bbackpack&amp;qid=1796596973&amp;sprefix=girls%2Bage%2B10%2Bpurse%2Bleather%2Bbackpack%2Caps%2C204&amp;sr=8-5-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796596909451_sv7e" data-kid-name="Olivia" data-item-title="PajamaGram Girls Pajama - Girl Plaid Pajamas, Plum Plaid Graphic, 6: Clothing, Shoes &amp; Jewelry" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71ytuFATXcL._AC_SL1500_.jpg" alt="PajamaGram Girls Pajama - Girl Plaid Pajamas, Plum Plaid Graphic, 6: Clothing, Shoes &amp; Jewelry" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1028,13 +1128,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/PajamaGram-Navy-Blue-Plaid-Graphic/dp/B07K7WTNH2/ref=sxin_11_pa_sp_search_thematic_sspa?content-id=amzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b%3Aamzn1.sym.8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;crid=2IN9P2FK5Z7AC&amp;cv_ct_cx=girls%2Bplaid%2Bflannel%2Bpajama%2Bset&amp;keywords=girls%2Bplaid%2Bflannel%2Bpajama%2Bset&amp;pd_rd_i=B07K7WTNH2&amp;pd_rd_r=56577764-776f-44ca-a1b0-32f653ab8311&amp;pd_rd_w=dhj67&amp;pd_rd_wg=oFPtK&amp;pf_rd_p=8c1f5e78-02f8-4df3-ae55-dcc58e287e8b&amp;pf_rd_r=XVGHE10EWEBBSTZMKDFH&amp;qid=1796596867&amp;sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&amp;sprefix=girls%2Bplaid%2Bflannel%2Bpajama%2Bse%2Caps%2C206&amp;sr=1-3-4a82bf2c-99de-49d4-8c6e-1b9c06d4b176-spons&amp;aref=naiQXoHZqr&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&amp;th=1&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796596101009_gjac" data-kid-name="Olivia" data-item-title="Goylmc Toast Bread Plush Pillow, Bread Stuffed Pillow,Food Plush Pillow with Hand Pocket Great Gift Choice for Kids Adults (15.7 * 13.7 in,A" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/614exwQy+XL._AC_SL1200_.jpg" alt="Goylmc Toast Bread Plush Pillow, Bread Stuffed Pillow,Food Plush Pillow with Hand Pocket Great Gift Choice for Kids Adults (15.7 * 13.7 in,A" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1045,13 +1147,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/dp/B0BWF46KD6/ref=sspa_dk_detail_2?pd_rd_i=B0BWF46KD6&amp;pd_rd_w=1WVig&amp;content-id=amzn1.sym.ac210bc5-f6e8-418c-8a77-e0c4ca3bcd7f&amp;pf_rd_p=ac210bc5-f6e8-418c-8a77-e0c4ca3bcd7f&amp;pf_rd_r=XJ5AVZCRB7BX6B4FM9DJ&amp;pd_rd_wg=IVZJr&amp;pd_rd_r=a0f3dc50-d235-4035-911c-8bf6e4f98b63&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9kZXRhaWw&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796596050328_vqrr" data-kid-name="Olivia" data-item-title="Jellycat Amuseables Croissant Stuffed Toy, Small 8.5 inches - Pastry Plush - Fun Gift Idea : Toys &amp; Games" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61aCtV4IStL._AC_SL1500_.jpg" alt="Jellycat Amuseables Croissant Stuffed Toy, Small 8.5 inches - Pastry Plush - Fun Gift Idea : Toys &amp; Games" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1062,13 +1166,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Jellycat-Amuseable-Croissant-Stuffed-Plush/dp/B0866XSSM9/ref=sr_1_35?crid=15VK2UMJBG2K&amp;dib=eyJ2IjoiMSJ9._Gx70AbySbDJXa7keJ2daDmmTlyvqjjsMEJHRxY9R8jGnKpJ_Qho8ynUU3mfC1_gWBWxSfX-aEGKARQmI2LB51UB0fIRS5MDPw9zHHSIIldaslFkxwEmM1gn4TAju6iTbZu963YSAqK-kfpucTPITOeUBmf7b-ob3qCKE_-36cS7PzpBhcAgGAALfo9GJ2ydgB_CkXCm3Rm3HykYHFeH5xsmLV7N2Q7EcOL59A4a8Q60nE0_tPE8dYae3SgUZpWzPuM7-mI8KkZptmmEenMChkz2wM0xzbTkt6Z4d2AlTqU.p_qxUf0UEv_Q_QixklPEcnPIyvUbwYaayJI6iUySIm8&amp;dib_tag=se&amp;keywords=jelly+cat+plushies&amp;qid=1796595798&amp;sprefix=Jelly+cat+plushy%2Caps%2C194&amp;sr=8-35" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796595963600_l7jb" data-kid-name="Olivia" data-item-title="Jellycat Amuseables Bagel Plush : Toys &amp; Games" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/81oxQ9RGCWL._AC_SL1500_.jpg" alt="Jellycat Amuseables Bagel Plush : Toys &amp; Games" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1079,13 +1185,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Jellycat-A2BAGEL-Amuseables-Bagel-Plush/dp/B0FD97FX5G/ref=sr_1_28?crid=15VK2UMJBG2K&amp;dib=eyJ2IjoiMSJ9._Gx70AbySbDJXa7keJ2daDmmTlyvqjjsMEJHRxY9R8jGnKpJ_Qho8ynUU3mfC1_gWBWxSfX-aEGKARQmI2LB51UB0fIRS5MDPw9zHHSIIldaslFkxwEmM1gn4TAju6iTbZu963YSAqK-kfpucTPITOeUBmf7b-ob3qCKE_-36cS7PzpBhcAgGAALfo9GJ2ydgB_CkXCm3Rm3HykYHFeH5xsmLV7N2Q7EcOL59A4a8Q60nE0_tPE8dYae3SgUZpWzPuM7-mI8KkZptmmEenMChkz2wM0xzbTkt6Z4d2AlTqU.p_qxUf0UEv_Q_QixklPEcnPIyvUbwYaayJI6iUySIm8&amp;dib_tag=se&amp;keywords=jelly+cat+plushies&amp;qid=1796595798&amp;sprefix=Jelly+cat+plushy%2Caps%2C194&amp;sr=8-28" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796595673132_ear6" data-kid-name="Olivia" data-item-title="Crunchy Butter Squishy, Soft Squeeze Sensory Fidget Toy with Crunchy ASMR Texture, Butter Stick Stress Relief Toy, Fun Novelty Gift for Kids" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71c3CKpB1+L._AC_SL1254_.jpg" alt="Crunchy Butter Squishy, Soft Squeeze Sensory Fidget Toy with Crunchy ASMR Texture, Butter Stick Stress Relief Toy, Fun Novelty Gift for Kids" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1096,13 +1204,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Crunchy-Squishy-Squeeze-Sensory-Christmas/dp/B0HP7NQN68/ref=sr_1_20_sspa?crid=11CRGSBBU7ML6&amp;dib=eyJ2IjoiMSJ9.r2uecXTEof8bGO7L4E02xDyrsnuNxrjsZlqT9oc__q6NjYpVPV8Je7k0rMtuOJ81ZaqM5kvCOsnfPdXNlz5l7FgQGsjUxW-qbGrT6rSOBioRhTouNtcqwV_oB38vPi7fnXGsdlXYIXWdFodjxQJWN2PpDHM61NayggMFbpCRICGoWosRDjGBAmEApJi636b9HSQusaJNitm0b9NmMSQ-85eSm8g2Z4bO-5d5mEb4RqmiHUoALMYA3A7yEPAHsmFe_bGtIAAJ3Jcs_SjtezAtLzy24GDQSS-XtakHrllvocw.rMgnyUIRCdIVJwus3GjUrlJb_wGLv7maS8_kZHLiEow&amp;dib_tag=se&amp;keywords=squishy&amp;qid=1796595454&amp;sprefix=S%2Caps%2C146&amp;sr=8-20-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796595627634_2jyo" data-kid-name="Olivia" data-item-title="Jumbo Snowflake Squishy Cube, 7cm (2.75in), Slow Rise squishy Fidget | Snowflake Squishy Cube with floating sequins and soft TPR feel for ki" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/713DBxXpduL._AC_SL1500_.jpg" alt="Jumbo Snowflake Squishy Cube, 7cm (2.75in), Slow Rise squishy Fidget | Snowflake Squishy Cube with floating sequins and soft TPR feel for ki" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1113,13 +1223,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/gp/aw/d/B0GX9BSNWC?pd_rd_plhdr=t&amp;hsa_cr_id=0&amp;qid=1796595454&amp;sr=1-2-5a5562f9-fdfd-4101-9f9d-d76aa9998432&amp;i=aps&amp;aref=PJtwEgSV83&amp;_encoding=UTF8&amp;ref_=sbx__sbtcd2_asin_1_bkgd&amp;pd_rd_w=9xVnw&amp;content-id=amzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762%3Aamzn1.sym.90f77631-9599-4fe0-95f8-a40adfe1c762&amp;pf_rd_p=90f77631-9599-4fe0-95f8-a40adfe1c762&amp;pf_rd_r=6RVTX43BS1VZSAKHFMXV&amp;pd_rd_wg=8e0wy&amp;pd_rd_r=3deba1be-026a-4790-b356-45d7428e63b4&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_1796595512774_4n85" data-kid-name="Olivia" data-item-title="3PCS Crunchy Butter Squishy Toys,Christmas ASMR Slow Rising Crunchy Squishy | Crunchy Squishy Pack,Crunchy Squishies for Kids Adults,Squeeze" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/71s4Y8upp-L._AC_SL1500_.jpg" alt="3PCS Crunchy Butter Squishy Toys,Christmas ASMR Slow Rising Crunchy Squishy | Crunchy Squishy Pack,Crunchy Squishies for Kids Adults,Squeeze" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1130,13 +1242,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Crunchy-Squishy-Christmas-Squishies-Squeeze/dp/B0HMMC6H15/ref=sr_1_2_sspa?crid=11CRGSBBU7ML6&amp;dib=eyJ2IjoiMSJ9.r2uecXTEof8bGO7L4E02xDyrsnuNxrjsZlqT9oc__q6NjYpVPV8Je7k0rMtuOJ81ZaqM5kvCOsnfPdXNlz5l7FgQGsjUxW-qbGrT6rSOBioRhTouNtcqwV_oB38vPi7fnXGsdlXYIXWdFodjxQJWN2PpDHM61NayggMFbpCRICGoWosRDjGBAmEApJi636b9HSQusaJNitm0b9NmMSQ-85eSm8g2Z4bO-5d5mEb4RqmiHUoALMYA3A7yEPAHsmFe_bGtIAAJ3Jcs_SjtezAtLzy24GDQSS-XtakHrllvocw.rMgnyUIRCdIVJwus3GjUrlJb_wGLv7maS8_kZHLiEow&amp;dib_tag=se&amp;keywords=squishy&amp;qid=1796595454&amp;sprefix=S%2Caps%2C146&amp;sr=8-2-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="true">
+<article class="wish-card" data-wish-id="wish_restored_1796593709843_7" data-kid-name="Olivia" data-item-title="2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink" data-travel="true">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/51Z5r5fc-yL._AC_SL1299_.jpg" alt="2 PCS Butter Squishy ，Slow Rising Squishy, Stress Balls，Stress Relief &amp; Fidget Toys,Sensory Fidget for Anxiety Relief and Focus（Yellow+ Pink" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-travel">✈️ Travel-Friendly</span>
           </div>
           <div class="wish-body">
@@ -1147,13 +1261,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Squishy-Balls%EF%BC%8CStress-Sensory-Anxiety-Focus%EF%BC%88Yellow/dp/B0GXKMNTNB/ref=sr_1_5_sspa?crid=16MAF0K3YSK0V&amp;dib=eyJ2IjoiMSJ9.J-CH_wji16-0JfMjNP9gfTBsD5Kt5lreS7MDgKRwuS0DjmX8ab_WEn_iavaCuDEBG2LbboF_0295fX9rIg8fn-Z3dbtlbhXsW9ztPI9WtperiKcG3evCiDC6IAWk8dRvGInDUQZy8nUAbXhMw5WV_Dtkrx7S08PS5RLXwqdtrlM4gYNFDTqgO0PiAe58xMYrims2vUwfkrZI3IZg4G0vGt5Las7GJIvcsz7HDLvil7N7SYpq8wlRT_p0YLPdoIERbOaHiu1E1EcvCTPS8CrsxrwhZ-SGQ_L9tSzLeHvUFR4.uJH43KJQ-1i1j0L08yB1M9W45jXMV5NgRhLFb0o0MHI&amp;dib_tag=se&amp;keywords=butter+squishy&amp;qid=1796590162&amp;sprefix=butter+squish%2Caps%2C222&amp;sr=8-5-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&amp;psc=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="false">
+<article class="wish-card" data-wish-id="wish_1796597154315_qwwn" data-kid-name="Olivia" data-item-title="Taco Cat Goat Cheese Pizza Ridiculously Large Edition Wildly Entertaining Oversized Card Game for Family Game Night | Easy to Play 10 Min Ro" data-travel="false">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/712hFuV53bL._AC_SL1500_.jpg" alt="Taco Cat Goat Cheese Pizza Ridiculously Large Edition Wildly Entertaining Oversized Card Game for Family Game Night | Easy to Play 10 Min Ro" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-home">🏠 At-Home Size</span>
           </div>
           <div class="wish-body">
@@ -1164,13 +1280,15 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://amazon.com/Taco-Cat-Goat-Cheese-Pizza/dp/B0FBMCR9YW/ref=sr_1_1?crid=RUSTTEPJ4F7M&amp;dib=eyJ2IjoiMSJ9.sfu9cLqlZngJZrGSh5_dsSbnxaUjeSJmKKOS66lH4LTvj0xgpmcHweHPUeFQEtg0iLfyw9AACS2xLkEikrBgasdTi9GaodCBXt8PkClv8F2fKxC5rs6t04r-XX1Pg-Htp0SsP3Z_1qQMMlUhS89jHh7paKmYUtLkEz_lk-SFHfCFi7-pzvo22DO7ZFLVzAotX5X2Kf2DIbdk4dFPaAvgFw.vRti4yRf9ahMVSW1Z-u6FwU72zXEeYjl4m7nfZtH_4s&amp;dib_tag=se&amp;keywords=jumbo+taco+cat+cheese+pizza+variation&amp;qid=1796597083&amp;sprefix=jumbo+taco+cat+cheese+pizza+variation%2Caps%2C213&amp;sr=8-1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
-<article class="wish-card" data-travel="false">
+<article class="wish-card" data-wish-id="wish_1796596707852_9aap" data-kid-name="Olivia" data-item-title="Quececo Custom Neon Sign,Personalized Neon Name Sign for Birthday Gifts | Fast Production and Shipping,Customizable Neon Lights,Neon Sign Fo" data-travel="false">
           <div class="wish-img-wrap">
             <img src="https://m.media-amazon.com/images/I/61aJOhQhqmL._AC_SL1500_.jpg" alt="Quececo Custom Neon Sign,Personalized Neon Name Sign for Birthday Gifts | Fast Production and Shipping,Customizable Neon Lights,Neon Sign Fo" loading="lazy" />
             
+            <span class="badge badge-claimed hidden" data-claimed-badge>✓ Claimed</span>
             <span class="badge badge-home">🏠 At-Home Size</span>
           </div>
           <div class="wish-body">
@@ -1181,6 +1299,7 @@
             
             <div class="wish-footer">
               <a class="shop-link" href="https://www.amazon.com/Qzeuoucu-customizable-decorations-Birthday-Personalized/dp/B0BY36JX9V/ref=sr_1_15_sspa?crid=DCZJZ8JAQXQT&amp;dib=eyJ2IjoiMSJ9.mwaKRXOQ5fMxPNjz_RLSSU3i81CN61lgqeiUqzol55UMHSMCqBDv-hNa3qiMbVI8sq0mpoknCRfy5NZd2_m_bnXpnnp4oZcvy3dj2OonlXlgMTwjts_t1gxaPrAI9x-nCCCrKFI0yiQEw3uKyjnAi9Y_qHl-jL1N53CR9CQrsxfx95BE-ueZu0xB9vg0pHT0YCZp15AYUxLrKlnsUeXICcBh0phspL8JOHznYOeocxEgY7Va49OQrtmBnj1qAn_m-STOezK21J0Ethsit7Z4q7qCYZqEsJqbTBm65VMcxeE.W04f3TWkiXzcuNRgWnc5zktywm1tffZqrAHOlTDajpU&amp;dib_tag=se&amp;keywords=gifts%2Bfor%2Bgirls%2Bage%2B10&amp;qid=1796596638&amp;sprefix=gifts%2Bfor%2Bgirls%2Bage%2B10%2Caps%2C216&amp;sr=8-15-spons&amp;sp_csd=d2lkZ2V0TmFtZT1zcF9tdGY&amp;th=1" target="_blank" rel="noopener noreferrer">View Product ↗</a>
+              <button type="button" class="claim-btn" data-claim-btn onclick="handleClaimClick(this)">🎁 Mark Purchased</button>
             </div>
           </div>
         </article>
@@ -1188,7 +1307,7 @@
     </section>
 
     <footer>
-      Last updated December 6, 2026 • Shared with family &amp; friends ❤️
+      Last updated December 7, 2026 • Shared with family &amp; friends ❤️
     </footer>
   </div>
 
@@ -1235,6 +1354,92 @@
       var orig = btn.textContent;
       btn.textContent = '✓';
       setTimeout(function() { btn.textContent = orig; }, 1200);
+    }
+
+    var CLAIMS_URL = "https://script.google.com/macros/s/AKfycbz9GGfrFFF5nh0flBp-4QBrMbhsuH2_NSti1kr3S0Pb8hGuBQFdwp73V0cbm3bqL_l1/exec";
+    var claimsMap = {};
+
+    function renderClaims() {
+      document.querySelectorAll('.wish-card[data-wish-id]').forEach(function(card) {
+        var wid = card.getAttribute('data-wish-id');
+        var isClaimed = Boolean(wid && claimsMap[wid]);
+        card.classList.toggle('is-claimed', isClaimed);
+        var badge = card.querySelector('[data-claimed-badge]');
+        if (badge) badge.classList.toggle('hidden', !isClaimed);
+        var btn = card.querySelector('[data-claim-btn]');
+        if (btn) {
+          btn.classList.toggle('claimed', isClaimed);
+          btn.textContent = isClaimed ? '✓ Claimed (Undo)' : '🎁 Mark Purchased';
+          btn.disabled = false;
+        }
+      });
+    }
+
+    function loadClaims() {
+      if (!CLAIMS_URL) return;
+      fetch(CLAIMS_URL, { method: 'GET', redirect: 'follow' })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data && data.claims) {
+            claimsMap = data.claims;
+            renderClaims();
+          }
+        })
+        .catch(function() {});
+    }
+
+    function handleClaimClick(btn) {
+      if (!CLAIMS_URL) return;
+      var card = btn.closest('.wish-card');
+      if (!card) return;
+      var wishId = card.getAttribute('data-wish-id') || '';
+      var kidName = card.getAttribute('data-kid-name') || '';
+      var itemTitle = card.getAttribute('data-item-title') || '';
+      var alreadyClaimed = Boolean(claimsMap[wishId]);
+
+      var payload;
+      if (alreadyClaimed) {
+        if (!window.confirm('Unmark this gift as purchased?')) return;
+        payload = { action: 'unclaim', wishId: wishId };
+      } else {
+        var buyer = window.prompt('Who is getting this gift? (Optional — only Mom & Dad see your name!)', '');
+        if (buyer === null) return; // Cancelled
+        payload = {
+          action: 'claim',
+          wishId: wishId,
+          kidName: kidName,
+          itemTitle: itemTitle,
+          purchasedBy: (buyer || '').trim() || 'Someone special',
+        };
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      fetch(CLAIMS_URL, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload),
+      })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data && data.claims) {
+            claimsMap = data.claims;
+          } else if (alreadyClaimed) {
+            delete claimsMap[wishId];
+          } else {
+            claimsMap[wishId] = payload;
+          }
+          renderClaims();
+        })
+        .catch(function() {
+          alert('Could not save right now — please try again in a moment!');
+          renderClaims();
+        });
+    }
+
+    if (CLAIMS_URL) {
+      loadClaims();
     }
   </script>
 </body>
